@@ -32,14 +32,14 @@ Installed-Size: 812
 Maintainer: Anatolia Labs <anatoliaosf@proton.me>
 Homepage: https://github.com/AnatoliaLabs
 Depends: anatolx-system (>= 1.0.0~pre2), anatolx-keyring (>= 1.0.0~pre2), kde-plasma-desktop, plasma-workspace, sddm, sddm-theme-breeze, x11-xkb-utils, console-setup
-Recommends: anatolium, ax-center, anatolx-welcome, cobblestone, forge, nexo, dolphin, konsole, ark, kate, kde-spectacle, gwenview, qt-style-kvantum, plasma-discover, plasma-discover-backend-flatpak, flatpak, pipewire-audio, network-manager, power-profiles-daemon
+Recommends: anatolium, ax-center, anatolx-welcome, cobblestone, forge, nexo, dolphin, konsole, ark, kate, kde-spectacle, gwenview, qt-style-kvantum, flatpak, pipewire-audio, network-manager, power-profiles-daemon
 Priority: optional
 Section: metapackages
 Filename: pool/main/a/anatolx-desktop/anatolx-desktop_1.0.0~pre2_all.deb
-Size: 640624
-SHA256: 426bd686d87fd4844f64454e093536bd7ded68c8bcefca0ac4f28988d9a7b07f
-SHA1: d97c485283b422c39d9b5b88c4cbc1ae92766e8e
-MD5sum: 10f19d3df924069fedccadb79981073d
+Size: 640600
+SHA256: dfd5cebbb7ad8182458168310f0bef2572f64615b0f286860a4de2c544a8e870
+SHA1: 1886aa9493935275c52b780127f491f3d8f41541
+MD5sum: bb67c107ef99f3952a933ab1dba42db7
 Description: Anatol-X KDE Plasma 6 masaüstü ortamı meta-paketi ve varsayılanları
  Anatol-X masaüstü ortamının varsayılan yapılandırmalarını (/etc/xdg,
  KInfoCenter sürüm bilgisi, SDDM Breeze yapılandırması, başlat menüsü
@@ -58,10 +58,10 @@ Depends: gpgv | gpg, ca-certificates
 Priority: important
 Section: misc
 Filename: pool/main/a/anatolx-keyring/anatolx-keyring_1.0.0~pre2_all.deb
-Size: 4644
-SHA256: 01bb034e1e59b17bb9eb421d63fe4d1f9539b64f28f6206de32b2760e0ef160e
-SHA1: 5b4be8456d1d041867eac2070e494e6cacd03876
-MD5sum: ddb7c13d11ac223aa198ad6ae85f9ec4
+Size: 4652
+SHA256: 8e4595a9dd51d9ff7d7f9bd70d252a707d487c2afa1d9d9ae7b05d1cb9ffecb1
+SHA1: 98e935bb5011dc878bd347635fe6ac61b5184870
+MD5sum: 889d19fb9b644c07e27273c0c514334b
 Description: Anatol-X resmi APT deposu GPG anahtarlığı ve kaynak tanımı
  Anatol-X Linux dağıtımının resmi paket deposu (anatol-x-apt) için
  imzalama anahtarını (/usr/share/keyrings/anatol-x-archive-keyring.gpg)
@@ -80,10 +80,10 @@ Recommends: nala, zram-tools, timeshift, btrfs-progs, power-profiles-daemon, net
 Priority: important
 Section: admin
 Filename: pool/main/a/anatolx-system/anatolx-system_1.0.0~pre2_all.deb
-Size: 71492
-SHA256: 5240db2528a15ba39e8d9b69818b89098374ab876bd47ca42beda36834814baa
-SHA1: d1c5c92de42f60de74acaf500ff4647f13ec45a3
-MD5sum: 8569b04dc0851e5dac547cdb9a0b5de9
+Size: 71496
+SHA256: 678565c850426846732ca872b3802c108187582dd21b85bb5edb432adb12caab
+SHA1: d5c9cf71ee0f681bc585000ee030e63289e550b2
+MD5sum: ce2c2f553cad65dc31bf1e12eb052e8d
 Description: Anatol-X çekirdek sistem yapılandırması, APT önceliği ve sürüm yönetimi
  Anatol-X Linux dağıtımının çekirdek sistem katmanıdır:
   - Dağıtım sürüm kimliğini (/etc/os-release, /usr/lib/os-release) dpkg-divert
@@ -93,17 +93,17 @@ Description: Anatol-X çekirdek sistem yapılandırması, APT önceliği ve sür
     göç (migration) betiklerini yönetir.
 
 Package: anatolx-welcome
-Version: 0.2.1
+Version: 0.2.2
 Architecture: all
 Maintainer: Anatol-X community contributors <noreply@example.invalid>
 Depends: python3 (>= 3.9), python3-pyqt6, pkexec
 Priority: optional
 Section: utils
-Filename: pool/main/a/anatolx-welcome/anatolx-welcome_0.2.1_all.deb
-Size: 2208164
-SHA256: f8eedfb0f6488a416771ab250f48ed2ffc3993340bba9241ea913b5be853ab97
-SHA1: f6b2877bc0d8c07f15524f0e62d51d2f9840e82e
-MD5sum: 1ff80fcec3c4be6cb9a963cf7902e115
+Filename: pool/main/a/anatolx-welcome/anatolx-welcome_0.2.2_all.deb
+Size: 2208180
+SHA256: 13d42363ec90b6ba20cd3f053fc429963aa861ccfbb76432cff5ae98a0ec5b29
+SHA1: ea2bab298055d653a7500947e06d999285526e90
+MD5sum: 9a8cea339608e1f61c6abe190a21406b
 Description: Anatol-X welcome center with refreshed interface
  Existing Anatol-X welcome center with a redesigned Qt interface.
 
