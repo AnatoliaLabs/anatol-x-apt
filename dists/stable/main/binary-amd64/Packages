@@ -93,17 +93,17 @@ Description: Anatol-X çekirdek sistem yapılandırması, APT önceliği ve sür
     göç (migration) betiklerini yönetir.
 
 Package: anatolx-welcome
-Version: 0.2.2
+Version: 0.3.0
 Architecture: all
 Maintainer: Anatol-X community contributors <noreply@example.invalid>
 Depends: python3 (>= 3.9), python3-pyqt6, pkexec
 Priority: optional
 Section: utils
-Filename: pool/main/a/anatolx-welcome/anatolx-welcome_0.2.2_all.deb
-Size: 2208180
-SHA256: 13d42363ec90b6ba20cd3f053fc429963aa861ccfbb76432cff5ae98a0ec5b29
-SHA1: ea2bab298055d653a7500947e06d999285526e90
-MD5sum: 9a8cea339608e1f61c6abe190a21406b
+Filename: pool/main/a/anatolx-welcome/anatolx-welcome_0.3.0_all.deb
+Size: 2210240
+SHA256: 1192e5e14583400c4d5a3e7fb2bdb1b8926190732172966cc212c6030da73833
+SHA1: 6b9b1ba7223466c8637e91c737fd16ba77ceffbd
+MD5sum: 404c08663f28e7d3ee9466f6f00407a9
 Description: Anatol-X welcome center with refreshed interface
  Existing Anatol-X welcome center with a redesigned Qt interface.
 
