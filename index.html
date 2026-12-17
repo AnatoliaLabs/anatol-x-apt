@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090e1a">
+  <meta name="description" content="Anatol-X paket deposundaki güncel Debian paketlerini keşfedin.">
+  <title>Paket Deposu — Anatol-X</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d18;
+      --line: #243146;
+      --muted: #93a3b8;
+      --text: #edf5ff;
+      --cyan: #43d9ed;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 75% -15%, #14334a 0, transparent 40%),
+        var(--bg);
+      color: var(--text);
+      font: 15px/1.6 system-ui, -apple-system, Segoe UI, sans-serif;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    a:focus-visible, button:focus-visible, input:focus-visible {
+      outline: 2px solid var(--cyan);
+      outline-offset: 4px;
+    }
+
+    .wrap {
+      width: min(1100px, calc(100% - 36px));
+      margin: auto;
+    }
+
+    .nav { border-bottom: 1px solid #ffffff12; }
+
+    .nav-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      font-size: 20px;
+    }
+
+    .mark {
+      width: 37px;
+      height: 37px;
+      border: 1px solid #3fd8ec66;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      background: #37d4ed10;
+      font-size: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      color: #c2cfdf;
+      font-size: 13px;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .hero {
+      padding: 70px 0 43px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 25px;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-transform: uppercase;
+      letter-spacing: .17em;
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      background: var(--cyan);
+      border-radius: 50%;
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    h1 {
+      font-size: clamp(39px, 6vw, 66px);
+      line-height: 1.04;
+      letter-spacing: -.055em;
+      margin: 18px 0;
+      color: #f4f8ff;
+    }
+
+    h1 span { color: var(--cyan); }
+
+    .intro {
+      max-width: 610px;
+      color: var(--muted);
+      font-size: 16px;
+      margin: 0;
+    }
+
+    .hero-badge {
+      border: 1px solid #33465d;
+      background: #111c2bcc;
+      border-radius: 13px;
+      padding: 13px 17px;
+      color: #b8c8d9;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .hero-badge b {
+      display: block;
+      color: #fff;
+      font-size: 14px;
+    }
+
+    .panel {
+      background: linear-gradient(150deg, #111b2b, #0e1522);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px #0003;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .title {
+      font-size: 18px;
+      font-weight: 750;
+      letter-spacing: -.02em;
+    }
+
+    .sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .search {
+      width: min(320px, 100%);
+      padding: 11px 14px;
+      background: #080e19;
+      border: 1px solid #304059;
+      border-radius: 10px;
+      color: white;
+    }
+
+    .search::placeholder { color: #76869d; }
+
+    .path {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--line);
+      font: 12px ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: #a2b2c7;
+    }
+
+    .path b { color: var(--cyan); }
+
+    .head, .row {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) 155px 100px 95px 104px;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .head {
+      padding: 12px 24px;
+      background: #0c1420;
+      color: #77899f;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-weight: 800;
+    }
+
+    .row {
+      padding: 17px 24px;
+      border-top: 1px solid #202d3f;
+      transition: background .18s;
+    }
+
+    .row:hover { background: #ffffff05; }
+
+    .pkg {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .pkg-icon {
+      flex: none;
+      width: 38px;
+      height: 38px;
+      border: 1px solid #276274;
+      background: #12303c;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    .pkg-name {
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .pkg-desc {
+      font-size: 12px;
+      color: var(--muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      max-width: 330px;
+    }
+
+    .meta {
+      font: 12px ui-monospace, SFMono-Regular, Consolas, monospace;
+      color: #bbc9d8;
+      overflow-wrap: anywhere;
+    }
+
+    .arch { color: #f8a1b5; }
+
+    .download {
+      justify-self: end;
+      padding: 8px 12px;
+      border: 1px solid #2f8491;
+      border-radius: 9px;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .download:hover {
+      background: var(--cyan);
+      color: #07131a;
+    }
+
+    .message {
+      padding: 38px 24px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .message.error { color: #ff9fb3; }
+
+    .bottom {
+      padding: 17px 24px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 22px 0 64px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 15px;
+      background: #0e1725;
+      padding: 22px;
+    }
+
+    .card h2 {
+      font-size: 15px;
+      margin: 0 0 7px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .card a { color: var(--cyan); }
+
+    footer {
+      border-top: 1px solid #ffffff10;
+      color: #8190a4;
+      font-size: 12px;
+      padding: 24px 0 35px;
+    }
+
+    .foot {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .foot a { color: #bdcddd; }
+
+    @media (max-width: 740px) {
+      .hero {
+        padding: 48px 0 30px;
+        grid-template-columns: 1fr;
+      }
+
+      .hero-badge { justify-self: start; }
+
+      .toolbar {
+        align-items: stretch;
+        flex-direction: column;
+      }
+
+      .search { width: 100%; }
+      .head { display: none; }
+
+      .row {
+        grid-template-columns: 1fr auto;
+        gap: 8px 12px;
+      }
+
+      .pkg { grid-column: 1 / -1; }
+      .meta { font-size: 11px; }
+
+      .download {
+        grid-column: 2;
+        grid-row: 2 / 4;
+      }
+
+      .cards { grid-template-columns: 1fr; }
+      .nav-links { gap: 12px; }
+      .nav-links .optional { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="./">
+        <span class="mark">✳</span>
+        <span>
+          Anatol-X
+          <span style="color:#8396aa;font-weight:500">/ packages</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#packages">Paketler</a>
+        <a class="optional" href="dists/stable/main/binary-amd64/Packages">
+          Paket indeksi
+        </a>
+        <a href="https://github.com/AnatoliaLabs/anatol-x-apt">
+          GitHub ↗
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">
+          <span class="dot"></span>
+          Anatolia Labs · Açık kaynak
+        </div>
+
+        <h1>Anatol-X <span>paket deposu.</span></h1>
+
+        <p class="intro">
+          İhtiyacın olan paketleri keşfet, sürüm bilgilerini incele
+          ve doğrudan indir. Her şey tek bir yerde.
+        </p>
+      </div>
+
+      <div class="hero-badge">
+        <b>stable / main</b>
+        Debian paketleri · amd64 &amp; all
+      </div>
+    </section>
+
+    <section id="packages" class="panel" aria-labelledby="packages-title">
+      <div class="toolbar">
+        <div>
+          <div id="packages-title" class="title">Paketleri keşfet</div>
+          <div class="sub">Güncel APT indeksinden listelenir</div>
+        </div>
+
+        <input
+          class="search"
+          id="search"
+          type="search"
+          placeholder="Paket ara..."
+          aria-label="Paket ara"
+        >
+      </div>
+
+      <div class="path">
+        ~ / anatol-x-apt / <b>stable / main</b>
+      </div>
+
+      <div class="head" aria-hidden="true">
+        <span>Paket</span>
+        <span>Sürüm</span>
+        <span>Mimari</span>
+        <span>Boyut</span>
+        <span></span>
+      </div>
+
+      <div id="list" aria-live="polite">
+        <div class="message">Paket listesi yükleniyor…</div>
+      </div>
+
+      <div class="bottom" id="count">
+        Kaynak: dists/stable/main/binary-amd64/Packages
+      </div>
+    </section>
+
+    <section class="cards" aria-label="Depo bilgileri">
+      <div class="card">
+        <h2>◈ APT ile güncel kal</h2>
+        <p>
+          Depo sisteminde zaten tanımlıysa paketleri APT ile
+          güncelleyebilirsin. Doğrudan indirilen .deb dosyaları
+          bağımlılık gerektirebilir.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>↗ Depoyu incele</h2>
+        <p>
+          Bu sayfa aktif indeksteki paketleri gösterir; dizinleri ve diğer
+          depo dosyalarını
+          <a href="https://github.com/AnatoliaLabs/anatol-x-apt">
+            GitHub üzerinde inceleyebilirsin
+          </a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>© Anatolia Labs · Anatol-X Paket Deposu</span>
+      <span>
+        <a href="pubkey.asc">Genel imza anahtarı</a>
+        &nbsp; / &nbsp;
+        <a href="https://github.com/AnatoliaLabs/anatol-x-apt">
+          Kaynak kodu
+        </a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    const list = document.getElementById('list');
+    const count = document.getElementById('count');
+    const search = document.getElementById('search');
+
+    let packages = [];
+
+    function parsePackages(text) {
+      return text
+        .replace(/\r\n/g, '\n')
+        .trim()
+        .split(/\n\s*\n/)
+        .map(block => {
+          const item = {};
+
+          for (const line of block.split('\n')) {
+            if (/^\s/.test(line)) continue;
+
+            const colon = line.indexOf(':');
+
+            if (colon > 0) {
+              item[line.slice(0, colon)] = line.slice(colon + 1).trim();
+            }
+          }
+
+          return item;
+        })
+        .filter(p => p.Package && p.Filename);
+    }
+
+    function safeFile(path) {
+      const parts = path.split('/');
+
+      if (
+        parts[0] !== 'pool' ||
+        parts.some(p => !p || p === '.' || p === '..' || p.includes('\\')) ||
+        !path.endsWith('.deb')
+      ) {
+        return null;
+      }
+
+      return parts.map(encodeURIComponent).join('/');
+    }
+
+    function size(bytes) {
+      const n = Number(bytes);
+
+      if (!Number.isFinite(n) || n <= 0) return '—';
+
+      return n >= 1048576
+        ? (n / 1048576).toFixed(1) + ' MiB'
+        : (n / 1024).toFixed(1) + ' KiB';
+    }
+
+    function node(tag, className, text) {
+      const el = document.createElement(tag);
+      el.className = className;
+      el.textContent = text;
+      return el;
+    }
+
+    function render() {
+      const q = search.value.trim().toLocaleLowerCase('tr');
+
+      const shown = packages.filter(p =>
+        (p.Package + ' ' + (p.Description || ''))
+          .toLocaleLowerCase('tr')
+          .includes(q)
+      );
+
+      list.replaceChildren();
+
+      if (!shown.length) {
+        list.append(node('div', 'message', 'Eşleşen paket bulunamadı.'));
+      }
+
+      for (const p of shown) {
+        const row = node('div', 'row', '');
+        const title = node('div', 'pkg', '');
+
+        title.append(node('span', 'pkg-icon', '⬡'));
+
+        const names = node('div', '', '');
+
+        names.append(
+          node('div', 'pkg-name', p.Package),
+          node('div', 'pkg-desc', p.Description || 'Debian paketi')
+        );
+
+        title.append(names);
+
+        row.append(
+          title,
+          node('span', 'meta', p.Version || '—'),
+          node('span', 'meta arch', p.Architecture || '—'),
+          node('span', 'meta', size(p.Size))
+        );
+
+        const path = safeFile(p.Filename);
+
+        if (path) {
+          const a = node('a', 'download', '↓ İndir');
+          a.href = path;
+          a.setAttribute('aria-label', p.Package + ' paketini indir');
+          row.append(a);
+        } else {
+          row.append(node('span', 'meta', 'Geçersiz yol'));
+        }
+
+        list.append(row);
+      }
+
+      count.textContent =
+        shown.length + ' / ' + packages.length + ' paket · stable / main';
+    }
+
+    search.addEventListener('input', render);
+
+    fetch('dists/stable/main/binary-amd64/Packages', { cache: 'no-cache' })
+      .then(response => {
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        return response.text();
+      })
+      .then(text => {
+        packages = parsePackages(text);
+        render();
+      })
+      .catch(() => {
+        list.replaceChildren(
+          node(
+            'div',
+            'message error',
+            'Paket listesi yüklenemedi. Biraz sonra tekrar dene veya GitHub üzerinden depoyu incele.'
+          )
+        );
+
+        count.textContent = 'Paket indeksi şu anda okunamıyor.';
+      });
+  </script>
+</body>
+</html>
