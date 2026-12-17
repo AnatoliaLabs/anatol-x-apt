@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="tr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090e1a">
-  <meta name="description" content="Anatol-X paket deposundaki güncel Debian paketlerini keşfedin.">
-  <title>Paket Deposu — Anatol-X</title>
+  <meta name="description" content="Browse and download packages from the Anatol-X APT repository.">
+  <title>Package Repository — Anatol-X</title>
 
   <style>
     :root {
@@ -13,7 +13,6 @@
       --bg: #080d18;
       --line: #243146;
       --muted: #93a3b8;
-      --text: #edf5ff;
       --cyan: #43d9ed;
     }
 
@@ -25,13 +24,14 @@
       background:
         radial-gradient(ellipse at 75% -15%, #14334a 0, transparent 40%),
         var(--bg);
-      color: var(--text);
+      color: #edf5ff;
       font: 15px/1.6 system-ui, -apple-system, Segoe UI, sans-serif;
     }
 
     a { color: inherit; text-decoration: none; }
-    button, input { font: inherit; }
-    a:focus-visible, button:focus-visible, input:focus-visible {
+    input { font: inherit; }
+
+    a:focus-visible, input:focus-visible {
       outline: 2px solid var(--cyan);
       outline-offset: 4px;
     }
@@ -69,8 +69,9 @@
       place-items: center;
       color: var(--cyan);
       background: #37d4ed10;
-      font-size: 20px;
     }
+
+    .brand-sub { color: #8396aa; font-weight: 500; }
 
     .nav-links {
       display: flex;
@@ -159,16 +160,8 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .title {
-      font-size: 18px;
-      font-weight: 750;
-      letter-spacing: -.02em;
-    }
-
-    .sub {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .title { font-size: 18px; font-weight: 750; }
+    .sub { font-size: 12px; color: var(--muted); }
 
     .search {
       width: min(320px, 100%);
@@ -210,7 +203,6 @@
     .row {
       padding: 17px 24px;
       border-top: 1px solid #202d3f;
-      transition: background .18s;
     }
 
     .row:hover { background: #ffffff05; }
@@ -302,17 +294,8 @@
       padding: 22px;
     }
 
-    .card h2 {
-      font-size: 15px;
-      margin: 0 0 7px;
-    }
-
-    .card p {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 0;
-    }
-
+    .card h2 { font-size: 15px; margin: 0 0 7px; }
+    .card p { font-size: 13px; color: var(--muted); margin: 0; }
     .card a { color: var(--cyan); }
 
     footer {
@@ -332,34 +315,15 @@
     .foot a { color: #bdcddd; }
 
     @media (max-width: 740px) {
-      .hero {
-        padding: 48px 0 30px;
-        grid-template-columns: 1fr;
-      }
-
+      .hero { padding: 48px 0 30px; grid-template-columns: 1fr; }
       .hero-badge { justify-self: start; }
-
-      .toolbar {
-        align-items: stretch;
-        flex-direction: column;
-      }
-
+      .toolbar { align-items: stretch; flex-direction: column; }
       .search { width: 100%; }
       .head { display: none; }
-
-      .row {
-        grid-template-columns: 1fr auto;
-        gap: 8px 12px;
-      }
-
+      .row { grid-template-columns: 1fr auto; gap: 8px 12px; }
       .pkg { grid-column: 1 / -1; }
       .meta { font-size: 11px; }
-
-      .download {
-        grid-column: 2;
-        grid-row: 2 / 4;
-      }
-
+      .download { grid-column: 2; grid-row: 2 / 4; }
       .cards { grid-template-columns: 1fr; }
       .nav-links { gap: 12px; }
       .nav-links .optional { display: none; }
@@ -372,20 +336,15 @@
     <div class="wrap nav-inner">
       <a class="brand" href="./">
         <span class="mark">✳</span>
-        <span>
-          Anatol-X
-          <span style="color:#8396aa;font-weight:500">/ packages</span>
-        </span>
+        <span>Anatol-X <span class="brand-sub">/ packages</span></span>
       </a>
 
-      <nav class="nav-links" aria-label="Ana menü">
-        <a href="#packages">Paketler</a>
-        <a class="optional" href="dists/stable/main/binary-amd64/Packages">
-          Paket indeksi
+      <nav class="nav-links" aria-label="Main navigation" data-aria="navigation">
+        <a href="#packages" data-i18n="navPackages">Packages</a>
+        <a class="optional" href="dists/stable/main/binary-amd64/Packages" data-i18n="navIndex">
+          Package index
         </a>
-        <a href="https://github.com/AnatoliaLabs/anatol-x-apt">
-          GitHub ↗
-        </a>
+        <a href="https://github.com/AnatoliaLabs/anatol-x-apt">GitHub ↗</a>
       </nav>
     </div>
   </header>
@@ -395,78 +354,90 @@
       <div>
         <div class="eyebrow">
           <span class="dot"></span>
-          Anatolia Labs · Açık kaynak
+          <span data-i18n="eyebrow">Anatolia Labs · Open source</span>
         </div>
 
-        <h1>Anatol-X <span>paket deposu.</span></h1>
+        <h1>Anatol-X <span data-i18n="heroTitle">package repository.</span></h1>
 
-        <p class="intro">
-          İhtiyacın olan paketleri keşfet, sürüm bilgilerini incele
-          ve doğrudan indir. Her şey tek bir yerde.
+        <p class="intro" data-i18n="intro">
+          Discover packages, explore version details, and download what you need.
+          All in one place.
         </p>
       </div>
 
       <div class="hero-badge">
         <b>stable / main</b>
-        Debian paketleri · amd64 &amp; all
+        <span data-i18n="badge">Debian packages · amd64 &amp; all</span>
       </div>
     </section>
 
     <section id="packages" class="panel" aria-labelledby="packages-title">
       <div class="toolbar">
         <div>
-          <div id="packages-title" class="title">Paketleri keşfet</div>
-          <div class="sub">Güncel APT indeksinden listelenir</div>
+          <div id="packages-title" class="title" data-i18n="explore">
+            Explore packages
+          </div>
+          <div class="sub" data-i18n="source">
+            Listed from the current APT index
+          </div>
         </div>
 
         <input
           class="search"
           id="search"
           type="search"
-          placeholder="Paket ara..."
-          aria-label="Paket ara"
+          placeholder="Search packages..."
+          aria-label="Search packages"
+          data-placeholder="search"
+          data-aria="search"
         >
       </div>
 
-      <div class="path">
-        ~ / anatol-x-apt / <b>stable / main</b>
-      </div>
+      <div class="path">~ / anatol-x-apt / <b>stable / main</b></div>
 
       <div class="head" aria-hidden="true">
-        <span>Paket</span>
-        <span>Sürüm</span>
-        <span>Mimari</span>
-        <span>Boyut</span>
+        <span data-i18n="package">Package</span>
+        <span data-i18n="version">Version</span>
+        <span data-i18n="architecture">Architecture</span>
+        <span data-i18n="size">Size</span>
         <span></span>
       </div>
 
       <div id="list" aria-live="polite">
-        <div class="message">Paket listesi yükleniyor…</div>
+        <div class="message" data-i18n="loading">Loading packages…</div>
       </div>
 
       <div class="bottom" id="count">
-        Kaynak: dists/stable/main/binary-amd64/Packages
+        Source: dists/stable/main/binary-amd64/Packages
       </div>
+
+      <noscript>
+        <div class="message">
+          JavaScript is needed to list packages. You can browse the
+          <a href="https://github.com/AnatoliaLabs/anatol-x-apt">
+            repository on GitHub
+          </a>.
+        </div>
+      </noscript>
     </section>
 
-    <section class="cards" aria-label="Depo bilgileri">
+    <section class="cards" aria-label="Repository information" data-aria="repositoryInfo">
       <div class="card">
-        <h2>◈ APT ile güncel kal</h2>
-        <p>
-          Depo sisteminde zaten tanımlıysa paketleri APT ile
-          güncelleyebilirsin. Doğrudan indirilen .deb dosyaları
-          bağımlılık gerektirebilir.
+        <h2 data-i18n="aptTitle">◈ Stay updated with APT</h2>
+        <p data-i18n="aptText">
+          If the repository is already configured on your system, use APT
+          to keep packages updated. Downloaded .deb files may require dependencies.
         </p>
       </div>
 
       <div class="card">
-        <h2>↗ Depoyu incele</h2>
+        <h2 data-i18n="repoTitle">↗ Explore the repository</h2>
         <p>
-          Bu sayfa aktif indeksteki paketleri gösterir; dizinleri ve diğer
-          depo dosyalarını
-          <a href="https://github.com/AnatoliaLabs/anatol-x-apt">
-            GitHub üzerinde inceleyebilirsin
-          </a>.
+          <span data-i18n="repoText">
+            This page shows packages from the active index. Browse directories
+            and other repository files on
+          </span>
+          <a href="https://github.com/AnatoliaLabs/anatol-x-apt">GitHub</a>.
         </p>
       </div>
     </section>
@@ -474,18 +445,111 @@
 
   <footer>
     <div class="wrap foot">
-      <span>© Anatolia Labs · Anatol-X Paket Deposu</span>
+      <span data-i18n="footer">© Anatolia Labs · Anatol-X Package Repository</span>
       <span>
-        <a href="pubkey.asc">Genel imza anahtarı</a>
+        <a href="pubkey.asc" data-i18n="key">Public signing key</a>
         &nbsp; / &nbsp;
-        <a href="https://github.com/AnatoliaLabs/anatol-x-apt">
-          Kaynak kodu
+        <a href="https://github.com/AnatoliaLabs/anatol-x-apt" data-i18n="code">
+          Source code
         </a>
       </span>
     </div>
   </footer>
 
   <script>
+    const translations = {
+      en: {
+        title: 'Package Repository — Anatol-X',
+        description: 'Browse and download packages from the Anatol-X APT repository.',
+        navigation: 'Main navigation',
+        navPackages: 'Packages',
+        navIndex: 'Package index',
+        eyebrow: 'Anatolia Labs · Open source',
+        heroTitle: 'package repository.',
+        intro: 'Discover packages, explore version details, and download what you need. All in one place.',
+        badge: 'Debian packages · amd64 & all',
+        explore: 'Explore packages',
+        source: 'Listed from the current APT index',
+        search: 'Search packages...',
+        package: 'Package',
+        version: 'Version',
+        architecture: 'Architecture',
+        size: 'Size',
+        loading: 'Loading packages…',
+        repositoryInfo: 'Repository information',
+        aptTitle: '◈ Stay updated with APT',
+        aptText: 'If the repository is already configured on your system, use APT to keep packages updated. Downloaded .deb files may require dependencies.',
+        repoTitle: '↗ Explore the repository',
+        repoText: 'This page shows packages from the active index. Browse directories and other repository files on ',
+        footer: '© Anatolia Labs · Anatol-X Package Repository',
+        key: 'Public signing key',
+        code: 'Source code',
+        empty: 'No matching packages found.',
+        deb: 'Debian package',
+        download: '↓ Download',
+        downloadLabel: 'Download package: ',
+        invalid: 'Invalid path',
+        count: 'packages',
+        error: 'Could not load the package list. Please try again later or browse the repository on GitHub.',
+        errorCount: 'Package index is currently unavailable.'
+      },
+
+      tr: {
+        title: 'Paket Deposu — Anatol-X',
+        description: 'Anatol-X APT deposundaki paketleri keşfedin ve indirin.',
+        navigation: 'Ana menü',
+        navPackages: 'Paketler',
+        navIndex: 'Paket indeksi',
+        eyebrow: 'Anatolia Labs · Açık kaynak',
+        heroTitle: 'paket deposu.',
+        intro: 'İhtiyacın olan paketleri keşfet, sürüm bilgilerini incele ve doğrudan indir. Her şey tek bir yerde.',
+        badge: 'Debian paketleri · amd64 ve all',
+        explore: 'Paketleri keşfet',
+        source: 'Güncel APT indeksinden listelenir',
+        search: 'Paket ara...',
+        package: 'Paket',
+        version: 'Sürüm',
+        architecture: 'Mimari',
+        size: 'Boyut',
+        loading: 'Paket listesi yükleniyor…',
+        repositoryInfo: 'Depo bilgileri',
+        aptTitle: '◈ APT ile güncel kal',
+        aptText: 'Depo sisteminde zaten tanımlıysa paketleri APT ile güncelleyebilirsin. Doğrudan indirilen .deb dosyaları bağımlılık gerektirebilir.',
+        repoTitle: '↗ Depoyu incele',
+        repoText: 'Bu sayfa aktif indeksteki paketleri gösterir. Dizinleri ve diğer depo dosyalarını burada inceleyebilirsin: ',
+        footer: '© Anatolia Labs · Anatol-X Paket Deposu',
+        key: 'Genel imza anahtarı',
+        code: 'Kaynak kodu',
+        empty: 'Eşleşen paket bulunamadı.',
+        deb: 'Debian paketi',
+        download: '↓ İndir',
+        downloadLabel: 'Paketi indir: ',
+        invalid: 'Geçersiz yol',
+        count: 'paket',
+        error: 'Paket listesi yüklenemedi. Biraz sonra tekrar dene veya depoyu GitHub üzerinden incele.',
+        errorCount: 'Paket indeksi şu anda okunamıyor.'
+      }
+    };
+
+    const lang = /^tr(?:-|$)/i.test(navigator.language || '') ? 'tr' : 'en';
+    const t = translations[lang];
+
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    document.querySelector('meta[name="description"]').content = t.description;
+
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = t[el.dataset.i18n];
+    });
+
+    document.querySelectorAll('[data-aria]').forEach(el => {
+      el.setAttribute('aria-label', t[el.dataset.aria]);
+    });
+
+    document.querySelectorAll('[data-placeholder]').forEach(el => {
+      el.placeholder = t[el.dataset.placeholder];
+    });
+
     const list = document.getElementById('list');
     const count = document.getElementById('count');
     const search = document.getElementById('search');
@@ -493,26 +557,21 @@
     let packages = [];
 
     function parsePackages(text) {
-      return text
-        .replace(/\r\n/g, '\n')
-        .trim()
-        .split(/\n\s*\n/)
-        .map(block => {
-          const item = {};
+      return text.replace(/\r\n/g, '\n').trim().split(/\n\s*\n/).map(block => {
+        const item = {};
 
-          for (const line of block.split('\n')) {
-            if (/^\s/.test(line)) continue;
+        for (const line of block.split('\n')) {
+          if (/^\s/.test(line)) continue;
 
-            const colon = line.indexOf(':');
+          const colon = line.indexOf(':');
 
-            if (colon > 0) {
-              item[line.slice(0, colon)] = line.slice(colon + 1).trim();
-            }
+          if (colon > 0) {
+            item[line.slice(0, colon)] = line.slice(colon + 1).trim();
           }
+        }
 
-          return item;
-        })
-        .filter(p => p.Package && p.Filename);
+        return item;
+      }).filter(p => p.Package && p.Filename);
     }
 
     function safeFile(path) {
@@ -547,18 +606,18 @@
     }
 
     function render() {
-      const q = search.value.trim().toLocaleLowerCase('tr');
+      const q = search.value.trim().toLocaleLowerCase(lang);
 
       const shown = packages.filter(p =>
         (p.Package + ' ' + (p.Description || ''))
-          .toLocaleLowerCase('tr')
+          .toLocaleLowerCase(lang)
           .includes(q)
       );
 
       list.replaceChildren();
 
       if (!shown.length) {
-        list.append(node('div', 'message', 'Eşleşen paket bulunamadı.'));
+        list.append(node('div', 'message', t.empty));
       }
 
       for (const p of shown) {
@@ -571,7 +630,7 @@
 
         names.append(
           node('div', 'pkg-name', p.Package),
-          node('div', 'pkg-desc', p.Description || 'Debian paketi')
+          node('div', 'pkg-desc', p.Description || t.deb)
         );
 
         title.append(names);
@@ -586,19 +645,19 @@
         const path = safeFile(p.Filename);
 
         if (path) {
-          const a = node('a', 'download', '↓ İndir');
+          const a = node('a', 'download', t.download);
           a.href = path;
-          a.setAttribute('aria-label', p.Package + ' paketini indir');
+          a.setAttribute('aria-label', t.downloadLabel + p.Package);
           row.append(a);
         } else {
-          row.append(node('span', 'meta', 'Geçersiz yol'));
+          row.append(node('span', 'meta', t.invalid));
         }
 
         list.append(row);
       }
 
       count.textContent =
-        shown.length + ' / ' + packages.length + ' paket · stable / main';
+        shown.length + ' / ' + packages.length + ' ' + t.count + ' · stable / main';
     }
 
     search.addEventListener('input', render);
@@ -613,15 +672,8 @@
         render();
       })
       .catch(() => {
-        list.replaceChildren(
-          node(
-            'div',
-            'message error',
-            'Paket listesi yüklenemedi. Biraz sonra tekrar dene veya GitHub üzerinden depoyu incele.'
-          )
-        );
-
-        count.textContent = 'Paket indeksi şu anda okunamıyor.';
+        list.replaceChildren(node('div', 'message error', t.error));
+        count.textContent = t.errorCount;
       });
   </script>
 </body>
