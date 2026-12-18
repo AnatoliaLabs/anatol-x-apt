@@ -3,18 +3,18 @@ Label: Anatol-X
 Suite: stable
 Codename: stable
 Version: 1.0
-Date: Sun, 13 Dec 2026 15:44:23 UTC
+Date: Fri, 18 Dec 2026 18:08:11 UTC
 Architectures: amd64
 Components: main
 MD5Sum:
- d0dfa668cbddd64be3b98da1026c070d 8928 main/binary-amd64/Packages
- d77ca9f1e379893250b963013d6055c6 4080 main/binary-amd64/Packages.gz
+ ad6eb5d27d65a4115441f84687a90ac7 9568 main/binary-amd64/Packages
+ fc954929f32a937be18f599d3502ec3d 4291 main/binary-amd64/Packages.gz
  5514c458019287e12ccaf7146e7c2323 98 main/binary-amd64/Release
 SHA1:
- 56600ec9e967fd097df2c753d7b7dc22dbf144a4 8928 main/binary-amd64/Packages
- cb675504e76bd9c28d21238b0aef32cf6cb2cc4b 4080 main/binary-amd64/Packages.gz
+ 701442766b64915972ea2dc749fc2909b44b4881 9568 main/binary-amd64/Packages
+ 96d62baff835cb8855d65a1338eecedd270eb02a 4291 main/binary-amd64/Packages.gz
  75ae13831f8b50857bf839044c28fd5c326bfe8b 98 main/binary-amd64/Release
 SHA256:
- 0c0c7e1d89dc9b48271f63463be28e1ed0641489a9ecabb21ad5241ada8564e9 8928 main/binary-amd64/Packages
- 8aea95ded8408a372381e15e1a54aea9719037656c7d3a1b2df57ed720f0a0a4 4080 main/binary-amd64/Packages.gz
+ 730cd37a774085e616167bcc84cfaf52174ea7d336df45ddf1e913a426e46359 9568 main/binary-amd64/Packages
+ ec96c122aa180b961062c8623949eba1c082bf80812c18226e46de8d4e23448e 4291 main/binary-amd64/Packages.gz
  066c9d35a2c28a43ef5c01c5f076030c4b0a8eb248a4c46cb0e5943411b1f8f1 98 main/binary-amd64/Release

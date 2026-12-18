@@ -1,3 +1,19 @@
+Package: anatol-x-store
+Version: 0.2.3
+Architecture: amd64
+Installed-Size: 11859
+Maintainer: Anatol-X Project
+Depends: packagekit, packagekit-tools, flatpak, libgtk-3-bin, libwebkit2gtk-4.1-0, libgtk-3-0
+Priority: optional
+Section: utils
+Filename: pool/main/a/anatol-x-store/anatol-x-store_0.2.3_amd64.deb
+Size: 3071544
+SHA256: 2444669959e0014d6db96e66f80411174227423a2ec2b736f33056b856244cf5
+SHA1: 1f5ef8b4645c36cbda9ca25f5dc742801f597df4
+MD5sum: 203037b1e7cd76772706ca87f1355f02
+Description: Anatol-X için Debian uygulama mağazası
+ Debian .deb ve Flatpak uygulamalarını keşfetmek ve yönetmek için Anatol-X masaüstü mağazası.
+
 Package: anatolium
 Version: 0.4.1-0.3~faz2
 Architecture: amd64
