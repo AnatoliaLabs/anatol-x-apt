@@ -3,742 +3,1730 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080d18">
-  <meta name="description" content="Browse and download packages from the Anatol-X APT repository.">
-  <title>Package Repository — Anatol-X</title>
-
+  <meta name="theme-color" content="#090d16">
+  <meta name="description" content="Official APT package repository and mirror index for Anatol-X Linux by Anatolia Labs. Browse directories, verify GPG signatures, and download Debian packages.">
+  <title>Index of /anatol-x-apt — Anatol-X Package Repository</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/AnatoliaLabs/Anatol-X/main/assets/logo.png">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style>
     :root {
       color-scheme: dark;
-      --bg: #080d18;
-      --card: #101a2a;
-      --line: #26384d;
-      --muted: #9aacbf;
-      --cyan: #50e2f1;
-      --pink: #fb527d;
+      --bg: #080c14;
+      --surface: #0d131f;
+      --surface-elevated: #111927;
+      --border: #1e293b;
+      --border-strong: #2c3c56;
+      --text: #e6edf7;
+      --muted: #8b9bb4;
+      --accent: #38bdf8;
+      --accent-bright: #50e2f1;
+      --emerald: #34d399;
+      --amber: #fbbf24;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
-      background:
-        radial-gradient(ellipse at 70% -10%, #193b50, transparent 42%),
-        var(--bg);
-      color: #eef6ff;
-      font: 15px/1.6 system-ui, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(56, 189, 248, 0.11), transparent 70%),
+        linear-gradient(to bottom, rgba(13, 19, 31, 0.4), transparent 320px);
+      color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
-    a { color: inherit; text-decoration: none; }
-    button, input { font: inherit; }
+    .font-mono-index {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    }
+
+    .mirror-rule {
+      border-color: var(--border);
+    }
+
+    .mirror-row {
+      transition: background-color 0.12s ease, border-color 0.12s ease;
+    }
+
+    .mirror-row:hover {
+      background-color: rgba(56, 189, 248, 0.055);
+    }
+
+    .kbd {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1px 6px;
+      font-size: 11px;
+      line-height: 1.4;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: #090e18;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar {
+      height: 6px;
+      width: 6px;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-track {
+      background: #0a101b;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #243247;
+      border-radius: 9999px;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+      background: #334663;
+    }
 
     :focus-visible {
-      outline: 2px solid var(--cyan);
-      outline-offset: 3px;
+      outline: 2px solid var(--accent-bright);
+      outline-offset: 2px;
     }
 
-    .wrap {
-      width: min(1100px, calc(100% - 32px));
-      margin: auto;
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
     }
 
-    header { border-bottom: 1px solid #ffffff12; }
-
-    .nav {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      min-height: 76px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 19px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    .logo {
-      width: 42px;
-      height: 42px;
-      object-fit: contain;
-      border-radius: 10px;
-    }
-
-    .links {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      font-size: 13px;
-      color: #bdcddd;
-    }
-
-    .links a:hover { color: var(--cyan); }
-
-    .languages {
-      display: flex;
-      padding: 3px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      background: #0c1421;
-    }
-
-    .languages button {
-      border: 0;
-      border-radius: 7px;
-      background: none;
-      color: #a9bbce;
-      padding: 5px 9px;
-      cursor: pointer;
-    }
-
-    .languages button[aria-pressed="true"] {
-      background: #244257;
-      color: white;
-    }
-
-    .hero { padding: 65px 0 38px; }
-
-    .eyebrow {
-      text-transform: uppercase;
-      letter-spacing: .16em;
-      color: var(--cyan);
-      font-size: 11px;
-      font-weight: 800;
-    }
-
-    h1 {
-      font-size: clamp(38px, 6vw, 66px);
-      line-height: 1.05;
-      letter-spacing: -.05em;
-      margin: 18px 0;
-    }
-
-    h1 span { color: var(--cyan); }
-
-    .hero p {
-      max-width: 650px;
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    .panel {
-      border: 1px solid var(--line);
-      background: linear-gradient(140deg, #111c2c, #0d1522);
-      border-radius: 18px;
-      overflow: hidden;
-      box-shadow: 0 20px 60px #0003;
-    }
-
-    .toolbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 18px;
-      padding: 22px 24px;
-    }
-
-    .toolbar h2 { font-size: 18px; margin: 0; }
-    .sub { color: var(--muted); font-size: 12px; }
-
-    input {
-      width: min(320px, 100%);
-      border: 1px solid #304059;
-      border-radius: 10px;
-      background: #080e19;
-      color: white;
-      padding: 11px 14px;
-    }
-
-    .path {
-      border-top: 1px solid var(--line);
-      padding: 13px 24px;
-      font: 12px ui-monospace, monospace;
-      color: #a8bbce;
-    }
-
-    .path b { color: var(--cyan); }
-
-    .head, .row {
-      display: grid;
-      grid-template-columns: minmax(180px, 1fr) 145px 85px 90px 110px;
-      gap: 12px;
-      align-items: center;
-    }
-
-    .head {
-      background: #0b1420;
-      padding: 12px 24px;
-      color: #8294a9;
-      font-size: 10px;
-      text-transform: uppercase;
-      letter-spacing: .12em;
-      font-weight: 800;
-    }
-
-    .row {
-      padding: 16px 24px;
-      border-top: 1px solid #202d3f;
-    }
-
-    .row:hover { background: #ffffff05; }
-
-    .pkg {
-      min-width: 0;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .icon {
-      width: 42px;
-      height: 42px;
-      flex: none;
-      display: grid;
-      place-items: center;
-      border: 1px solid #326173;
-      border-radius: 11px;
-      background: #112b3a;
-      font-size: 20px;
-      overflow: hidden;
-    }
-
-    .icon img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-    }
-
-    .name {
-      font-weight: 750;
-      overflow-wrap: anywhere;
-    }
-
-    .desc {
-      font-size: 12px;
-      color: var(--muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 320px;
-    }
-
-    .meta {
-      font: 12px ui-monospace, monospace;
-      color: #c0cedd;
-      overflow-wrap: anywhere;
-    }
-
-    .arch { color: #ffa3ba; }
-
-    .download {
-      justify-self: end;
-      border: 1px solid #348b99;
-      border-radius: 9px;
-      color: var(--cyan);
-      padding: 8px 12px;
-      font-size: 12px;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .download:hover {
-      background: var(--cyan);
-      color: #07131a;
-    }
-
-    .message {
-      padding: 35px 24px;
-      text-align: center;
-      color: var(--muted);
-    }
-
-    .error { color: #ffa5b7; }
-
-    .bottom {
-      padding: 16px 24px;
-      border-top: 1px solid var(--line);
-      font-size: 12px;
-      color: var(--muted);
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin: 20px 0 60px;
-    }
-
-    .card {
-      padding: 22px;
-      background: #0e1725;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-    }
-
-    .card h2 { font-size: 15px; margin: 0 0 7px; }
-    .card p { font-size: 13px; color: var(--muted); margin: 0; }
-    .card a { color: var(--cyan); }
-
-    footer {
-      border-top: 1px solid #ffffff12;
-      padding: 25px 0;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .foot {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      flex-wrap: wrap;
-    }
-
-    .foot a { color: #c3d3e3; }
-
-    @media (max-width: 740px) {
-      .nav { flex-wrap: wrap; padding: 12px 0; }
-      .links { gap: 10px; }
-      .links .optional { display: none; }
-      .hero { padding: 45px 0 30px; }
-      .toolbar { align-items: stretch; flex-direction: column; }
-      input { width: 100%; }
-      .head { display: none; }
-      .row { grid-template-columns: 1fr auto; gap: 8px; }
-      .pkg { grid-column: 1 / -1; }
-      .download { grid-column: 2; grid-row: 2 / 4; }
-      .cards { grid-template-columns: 1fr; }
+    .live-dot {
+      animation: pulse-dot 2.4s ease-in-out infinite;
     }
   </style>
 </head>
+<body class="min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-100">
 
-<body>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="./">
-        <img
-          class="logo"
-          src="https://raw.githubusercontent.com/AnatoliaLabs/Anatol-X/main/assets/logo.png"
-          alt=""
-        >
-        <span>Anatol-X / packages</span>
+  <!-- Top Mirror Header -->
+  <header class="border-b border-slate-800/90 bg-[#080c14]/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 min-w-0 group">
+        <div class="w-9 h-9 rounded-lg border border-slate-700/80 bg-slate-900/90 p-1 flex items-center justify-center shrink-0 overflow-hidden shadow-inner">
+          <img
+            src="https://raw.githubusercontent.com/AnatoliaLabs/Anatol-X/main/assets/logo.png"
+            onerror="this.onerror=null;this.src='https://anatolialabs.github.io/Anatol-X/assets/logo.png';"
+            alt="Anatol-X Logo"
+            class="w-full h-full object-contain"
+          >
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="font-bold tracking-tight text-slate-100 text-sm sm:text-base truncate group-hover:text-sky-300 transition-colors">anatol-x-apt</span>
+            <span class="hidden sm:inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-mono-index bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 live-dot"></span>
+              <span data-i18n="statusOnline">mirror online</span>
+            </span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-400 font-mono-index truncate">
+            https://anatolialabs.github.io/anatol-x-apt
+          </p>
+        </div>
       </a>
 
-      <nav class="links" aria-label="Main navigation" data-label="navigation">
-        <a href="#packages" data-text="packages">Packages</a>
+      <nav class="flex items-center gap-2 sm:gap-4" data-aria="navigation" aria-label="Main navigation">
+        <a href="#directory" class="hidden md:inline-block text-xs font-medium text-slate-300 hover:text-sky-300 transition-colors" data-i18n="navDirectory">Directory</a>
+        <a href="#packages" class="hidden md:inline-block text-xs font-medium text-slate-300 hover:text-sky-300 transition-colors" data-i18n="navPackages">Packages</a>
+        <a href="#apt-setup" class="hidden sm:inline-block text-xs font-medium text-slate-300 hover:text-sky-300 transition-colors" data-i18n="navSetup">APT Setup</a>
+        <a href="https://github.com/AnatoliaLabs/anatol-x-apt" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1 text-xs font-medium text-slate-300 hover:text-sky-300 transition-colors">
+          <span>GitHub</span>
+          <span aria-hidden="true">↗</span>
+        </a>
 
-        <a
-          class="optional"
-          href="dists/stable/main/binary-amd64/Packages"
-          data-text="index"
-        >Package index</a>
-
-        <a href="https://github.com/AnatoliaLabs/anatol-x-apt">GitHub ↗</a>
-
-        <div class="languages" role="group" aria-label="Language / Dil">
-          <button type="button" id="en" aria-pressed="true" aria-label="English">
-            EN
-          </button>
-          <button type="button" id="tr" aria-pressed="false" aria-label="Türkçe">
-            TR
-          </button>
+        <!-- Language Switcher (English prioritized first) -->
+        <div class="inline-flex items-center p-0.5 rounded-lg border border-slate-800 bg-slate-950/90 font-mono-index text-[11px]" role="group" aria-label="Language">
+          <button type="button" id="btn-en" class="px-2.5 py-1 rounded-md transition-colors cursor-pointer font-semibold" aria-pressed="true">EN</button>
+          <button type="button" id="btn-tr" class="px-2.5 py-1 rounded-md transition-colors cursor-pointer font-semibold" aria-pressed="false">TR</button>
         </div>
       </nav>
     </div>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <div class="eyebrow" data-text="eyebrow">● Anatolia Labs · Open source</div>
+  <main id="top" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-6">
 
-      <h1>Anatol-X <span data-text="hero">package repository.</span></h1>
+    <!-- Compact Mirror Identity & Live Release Strip -->
+    <section class="rounded-xl border border-slate-800/90 bg-[#0d131f]/95 p-5 sm:p-6 shadow-xl shadow-black/25">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div class="space-y-2.5 max-w-3xl">
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono-index">
+            <span class="inline-flex items-center gap-1.5 text-sky-300 font-semibold uppercase tracking-wider">
+              <span class="text-sky-400">●</span>
+              <span data-i18n="eyebrow">Anatolia Labs · Open source</span>
+            </span>
+            <span class="text-slate-600">/</span>
+            <span class="text-slate-400" data-i18n="repoType">Official APT Package Archive</span>
+          </div>
 
-      <p data-text="intro">
-        Discover packages, explore version details, and download what you need.
-        All in one place.
-      </p>
+          <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-50">
+            <span>Anatol-X</span> <span class="text-sky-400" data-i18n="heroTitle">package repository.</span>
+          </h1>
+
+          <p class="text-sm text-slate-300/90 leading-relaxed" data-i18n="intro">
+            Discover packages, explore version details, and download what you need. All in one place.
+          </p>
+        </div>
+
+        <!-- Mirror Quick Spec Card -->
+        <div class="shrink-0 rounded-lg border border-slate-800 bg-[#080d17] p-3.5 sm:p-4 font-mono-index text-xs space-y-2 min-w-[260px]">
+          <div class="flex items-center justify-between gap-4 border-b border-slate-800/80 pb-2">
+            <span class="text-slate-400" data-i18n="suiteLabel">Suite / Component</span>
+            <span class="text-sky-300 font-semibold">stable / main</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-800/80 pb-2">
+            <span class="text-slate-400" data-i18n="archLabel">Architectures</span>
+            <span class="text-amber-300">amd64 &amp; all</span>
+          </div>
+          <div class="flex items-center justify-between gap-4 border-b border-slate-800/80 pb-2">
+            <span class="text-slate-400" data-i18n="lastSyncLabel">Index Date</span>
+            <span id="release-date" class="text-slate-200">18-Dec-2026 18:08 UTC</span>
+          </div>
+          <div class="flex items-center justify-between gap-4">
+            <span class="text-slate-400" data-i18n="gpgLabel">GPG Key</span>
+            <button type="button" id="btn-open-key" class="text-emerald-300 hover:text-emerald-200 underline decoration-emerald-500/40 underline-offset-4 cursor-pointer">
+              5C4945D31E22475E
+            </button>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="panel" id="packages" aria-labelledby="heading">
-      <div class="toolbar">
-        <div>
-          <h2 id="heading" data-text="explore">Explore packages</h2>
-          <div class="sub" data-text="source">
-            Listed from the current APT index · stable / main
+    <!-- Classic ftp.linux.org.tr-inspired Modern Directory Browser -->
+    <section id="directory" class="rounded-xl border border-slate-800/90 bg-[#0d131f] overflow-hidden shadow-xl shadow-black/25">
+      <!-- Mirror Directory Header Bar -->
+      <div class="px-4 sm:px-5 py-3.5 border-b border-slate-800 bg-[#0a0f1a] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2 min-w-0 font-mono-index text-xs sm:text-sm">
+          <span class="text-sky-400 font-bold shrink-0" data-i18n="indexOf">Index of</span>
+          <div id="dir-breadcrumb" class="flex items-center flex-wrap gap-1 text-slate-200 min-w-0">
+            <!-- Populated by JS -->
           </div>
         </div>
 
-        <input
-          id="search"
-          type="search"
-          placeholder="Search packages..."
-          aria-label="Search packages"
-        >
-      </div>
-
-      <div class="path">~ / anatol-x-apt / <b>stable / main</b></div>
-
-      <div class="head" aria-hidden="true">
-        <span data-text="package">Package</span>
-        <span data-text="version">Version</span>
-        <span data-text="arch">Architecture</span>
-        <span data-text="size">Size</span>
-        <span></span>
-      </div>
-
-      <div id="list" aria-live="polite">
-        <div class="message" data-text="loading">Loading packages…</div>
-      </div>
-
-      <div class="bottom" id="count">stable / main</div>
-
-      <noscript>
-        <div class="message">
-          JavaScript is needed to list packages. Browse the
-          <a href="https://github.com/AnatoliaLabs/anatol-x-apt">
-            repository on GitHub
-          </a>.
+        <div class="flex items-center gap-2 shrink-0 text-xs font-mono-index">
+          <span id="dir-stats" class="text-slate-400">4 dirs, 3 files</span>
+          <span class="text-slate-700">|</span>
+          <button type="button" id="btn-dir-root" class="px-2 py-1 rounded border border-slate-700/80 bg-slate-900 hover:border-sky-500/60 hover:text-sky-300 text-slate-300 transition-colors cursor-pointer">
+            /
+          </button>
         </div>
-      </noscript>
+      </div>
+
+      <!-- Directory Table (Modernized ftp.linux.org.tr style) -->
+      <div class="overflow-x-auto scrollbar-thin">
+        <table class="w-full text-left border-collapse font-mono-index text-xs sm:text-[13px]">
+          <thead>
+            <tr class="border-b border-slate-800/90 bg-[#090e18] text-[11px] uppercase tracking-wider text-slate-400">
+              <th class="py-2.5 px-4 sm:px-5 font-semibold" data-i18n="colName">Name</th>
+              <th class="py-2.5 px-4 font-semibold whitespace-nowrap hidden sm:table-cell" data-i18n="colModified">Last Modified</th>
+              <th class="py-2.5 px-4 font-semibold whitespace-nowrap hidden md:table-cell" data-i18n="colType">Type</th>
+              <th class="py-2.5 px-4 font-semibold text-right whitespace-nowrap" data-i18n="colSize">Size</th>
+              <th class="py-2.5 px-4 sm:px-5 font-semibold text-right whitespace-nowrap" data-i18n="colAction">Action</th>
+            </tr>
+          </thead>
+          <tbody id="dir-tbody" class="divide-y divide-slate-800/70">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+
+      <div class="px-4 sm:px-5 py-2.5 border-t border-slate-800/90 bg-[#090e18] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono-index text-slate-400">
+        <span>Apache/GitHub-Pages Mirror · anatol-x-apt (Debian 13 Trixie / Anatol-X 1.0)</span>
+        <span data-i18n="dirHint">Click folders to browse tree, or inspect raw metadata files inline.</span>
+      </div>
     </section>
 
-    <section class="cards" aria-label="Repository information" data-label="repoInfo">
-      <div class="card">
-        <h2 data-text="aptTitle">◈ Stay updated with APT</h2>
-        <p data-text="aptText">
-          If the repository is already configured on your system, use APT to keep
-          packages updated. Downloaded .deb files may require dependencies.
-        </p>
+    <!-- Active APT Package Index Table -->
+    <section id="packages" aria-labelledby="heading" class="rounded-xl border border-slate-800/90 bg-[#0d131f] overflow-hidden shadow-xl shadow-black/25">
+      <!-- Toolbar -->
+      <div class="p-4 sm:p-5 border-b border-slate-800 bg-[#0a0f1a] space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2.5">
+              <h2 id="heading" class="text-base sm:text-lg font-bold text-slate-50" data-i18n="explore">Explore packages</h2>
+              <span id="pkg-source-badge" class="px-2 py-0.5 rounded text-[11px] font-mono-index bg-sky-500/10 text-sky-300 border border-sky-500/20">
+                stable / main
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">
+              <span data-i18n="source">Listed from the current APT index</span> ·
+              <code class="font-mono-index text-slate-300">dists/stable/main/binary-amd64/Packages</code>
+            </p>
+          </div>
+
+          <!-- Search Box -->
+          <div class="relative w-full md:w-80">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15z"/>
+            </svg>
+            <input
+              id="search"
+              type="search"
+              autocomplete="off"
+              data-placeholder="search"
+              placeholder="Search packages..."
+              class="w-full pl-9 pr-10 py-2 rounded-lg border border-slate-700/80 bg-[#070b13] text-sm text-slate-100 placeholder:text-slate-500 focus:border-sky-400 focus:outline-none"
+            >
+            <span class="kbd absolute right-2.5 top-1/2 -translate-y-1/2 hidden sm:inline-flex">/</span>
+          </div>
+        </div>
+
+        <!-- Filters Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div id="section-filters" class="flex flex-wrap items-center gap-1.5 text-xs font-mono-index">
+            <!-- Populated by JS -->
+          </div>
+          <div class="flex items-center gap-1.5 text-xs font-mono-index">
+            <span class="text-slate-500 mr-1" data-i18n="archFilterLabel">Arch:</span>
+            <button type="button" data-arch="all_archs" class="arch-btn px-2.5 py-1 rounded border border-sky-500/40 bg-sky-500/15 text-sky-200 cursor-pointer" data-i18n="filterAll">All</button>
+            <button type="button" data-arch="amd64" class="arch-btn px-2.5 py-1 rounded border border-slate-800 bg-slate-900/80 text-slate-400 hover:text-slate-200 cursor-pointer">amd64</button>
+            <button type="button" data-arch="all" class="arch-btn px-2.5 py-1 rounded border border-slate-800 bg-slate-900/80 text-slate-400 hover:text-slate-200 cursor-pointer">all</button>
+          </div>
+        </div>
       </div>
 
-      <div class="card">
-        <h2 data-text="repoTitle">↗ Explore the repository</h2>
-        <p>
-          <span data-text="repoText">
-            This page shows packages from the active index. Browse repository files on
+      <!-- Path Subbar -->
+      <div class="px-4 sm:px-5 py-2.5 border-b border-slate-800/80 bg-[#090e18] flex flex-wrap items-center justify-between gap-2 font-mono-index text-xs text-slate-400">
+        <div>~ / anatol-x-apt / <b class="text-sky-300 font-semibold">stable / main</b></div>
+        <div id="count" aria-live="polite" data-i18n="loading">Loading packages…</div>
+      </div>
+
+      <!-- Package Table -->
+      <div class="overflow-x-auto scrollbar-thin">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-800 bg-[#090e18] text-[11px] font-mono-index uppercase tracking-wider text-slate-400">
+              <th class="py-3 px-4 sm:px-5 font-semibold">
+                <button type="button" data-sort="Package" class="sort-btn inline-flex items-center gap-1 hover:text-sky-300 cursor-pointer">
+                  <span data-i18n="package">Package</span>
+                  <span class="sort-indicator text-sky-400">↑</span>
+                </button>
+              </th>
+              <th class="py-3 px-4 font-semibold whitespace-nowrap">
+                <button type="button" data-sort="Version" class="sort-btn inline-flex items-center gap-1 hover:text-sky-300 cursor-pointer">
+                  <span data-i18n="version">Version</span>
+                  <span class="sort-indicator opacity-30">↕</span>
+                </button>
+              </th>
+              <th class="py-3 px-4 font-semibold whitespace-nowrap hidden sm:table-cell">
+                <button type="button" data-sort="Architecture" class="sort-btn inline-flex items-center gap-1 hover:text-sky-300 cursor-pointer">
+                  <span data-i18n="architecture">Architecture</span>
+                  <span class="sort-indicator opacity-30">↕</span>
+                </button>
+              </th>
+              <th class="py-3 px-4 font-semibold whitespace-nowrap hidden lg:table-cell" data-i18n="section">Section</th>
+              <th class="py-3 px-4 font-semibold text-right whitespace-nowrap">
+                <button type="button" data-sort="Size" class="sort-btn inline-flex items-center gap-1 hover:text-sky-300 cursor-pointer ml-auto">
+                  <span data-i18n="size">Size</span>
+                  <span class="sort-indicator opacity-30">↕</span>
+                </button>
+              </th>
+              <th class="py-3 px-4 sm:px-5 font-semibold text-right whitespace-nowrap" data-i18n="colAction">Action</th>
+            </tr>
+          </thead>
+          <tbody id="list" class="divide-y divide-slate-800/80 text-sm">
+            <tr>
+              <td colspan="6" class="py-10 text-center text-slate-400 font-mono-index text-xs" data-i18n="loading">Loading packages…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="px-4 sm:px-5 py-3 border-t border-slate-800/90 bg-[#090e18] flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 font-mono-index">
+        <span>Source: dists/stable/main/binary-amd64/Packages</span>
+        <span data-i18n="retentionNote">pool/ keeps the latest 2 versions per package</span>
+      </div>
+    </section>
+
+    <!-- APT Configuration & Repository Information Cards -->
+    <section id="apt-setup" aria-label="Repository information" data-aria="repositoryInfo" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+      <!-- Quick APT Configuration (DEB822 .sources) -->
+      <div class="lg:col-span-7 rounded-xl border border-slate-800/90 bg-[#0d131f] p-5 space-y-4">
+        <div class="flex items-start justify-between gap-3">
+          <div>
+            <h2 class="text-sm sm:text-base font-bold text-slate-100 flex items-center gap-2">
+              <span class="text-sky-400 font-mono-index">$_</span>
+              <span data-i18n="setupTitle">Configure APT Repository (Debian / Anatol-X)</span>
+            </h2>
+            <p class="text-xs text-slate-400 mt-1" data-i18n="setupDesc">
+              Anatol-X systems connect automatically via /etc/apt/sources.list.d/anatol-x.sources with mandatory GPG verification (Signed-By).
+            </p>
+          </div>
+          <button type="button" id="btn-copy-apt" class="shrink-0 px-2.5 py-1.5 rounded-lg border border-slate-700 bg-slate-900 hover:border-sky-400/60 text-xs font-mono-index text-sky-300 transition-colors cursor-pointer" data-i18n="copyBtn">
+            Copy
+          </button>
+        </div>
+
+        <pre id="apt-snippet" class="p-3.5 rounded-lg border border-slate-800 bg-[#070b13] text-xs font-mono-index text-slate-200 overflow-x-auto scrollbar-thin leading-relaxed">curl -fsSL https://anatolialabs.github.io/anatol-x-apt/pubkey.asc | sudo gpg --dearmor -o /usr/share/keyrings/anatol-x-archive-keyring.gpg
+sudo tee /etc/apt/sources.list.d/anatol-x.sources &lt;&lt;'EOF'
+Types: deb
+URIs: https://anatolialabs.github.io/anatol-x-apt
+Suites: stable
+Components: main
+Signed-By: /usr/share/keyrings/anatol-x-archive-keyring.gpg
+EOF
+sudo apt update</pre>
+
+        <div class="flex flex-wrap items-center gap-3 text-xs text-slate-400 font-mono-index">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-900 border border-slate-800">
+            <span class="text-emerald-400">✓</span>
+            <span>anatolx-keyring</span>
           </span>
-          <a href="https://github.com/AnatoliaLabs/anatol-x-apt">GitHub</a>.
-        </p>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-900 border border-slate-800">
+            <span class="text-sky-400">Pin-Priority:</span>
+            <span class="text-slate-200">995 (anatolx-system)</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-slate-900 border border-slate-800">
+            <span class="text-slate-400">reprepro</span>
+          </span>
+        </div>
+      </div>
+
+      <!-- Preserved Original Info Cards + Anatol-X Context -->
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <div class="rounded-xl border border-slate-800/90 bg-[#0d131f] p-5 flex-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-100 mb-2" data-i18n="aptTitle">◈ Stay updated with APT</h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed" data-i18n="aptText">
+            If the repository is already configured on your system, use APT to keep packages updated. Downloaded .deb files may require dependencies.
+          </p>
+        </div>
+
+        <div class="rounded-xl border border-slate-800/90 bg-[#0d131f] p-5 flex-1">
+          <h2 class="text-sm sm:text-base font-bold text-slate-100 mb-2" data-i18n="repoTitle">↗ Explore the repository</h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <span data-i18n="repoText">This page shows packages from the active index. Browse directories and other repository files on </span>
+            <a href="https://github.com/AnatoliaLabs/anatol-x-apt" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline underline-offset-4">GitHub</a>.
+          </p>
+          <div class="mt-3 pt-3 border-t border-slate-800/80 flex items-center gap-3 text-xs text-slate-400">
+            <img
+              src="https://raw.githubusercontent.com/AnatoliaLabs/anatolialabs.github.io/main/anatolia-labs-logo.png"
+              onerror="this.onerror=null;this.src='https://anatolialabs.github.io/anatolia-labs-logo.png';"
+              alt="Anatolia Labs Logo"
+              class="w-6 h-6 rounded object-contain bg-slate-950 border border-slate-800 p-0.5 shrink-0"
+            >
+            <span data-i18n="distroSummary">Built for Anatol-X Linux (Debian 13 Trixie · KDE Plasma 6 · Liquorix · Anatolium).</span>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="wrap foot">
-      <span data-text="footer">© Anatolia Labs · Anatol-X Package Repository</span>
+  <!-- Preserved Bottom Website Links Footer -->
+  <footer class="border-t border-slate-800/90 bg-[#070b12] mt-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-400">
+      <div class="flex items-center gap-3">
+        <img
+          src="https://raw.githubusercontent.com/AnatoliaLabs/anatolialabs.github.io/main/anatol-x-logo.png"
+          onerror="this.onerror=null;this.src='https://anatolialabs.github.io/anatol-x-logo.png';"
+          alt="Anatol-X"
+          class="w-6 h-6 rounded object-contain bg-slate-900 border border-slate-800 p-0.5 shrink-0"
+        >
+        <span data-i18n="footer">© Anatolia Labs · Anatol-X Package Repository</span>
+      </div>
 
-      <span>
-        <a href="pubkey.asc" data-text="key">Public signing key</a>
-        /
-        <a href="https://github.com/AnatoliaLabs/anatol-x-apt" data-text="code">
-          Source code
-        </a>
-      </span>
+      <!-- Exact Bottom Website Links Preserved -->
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono-index">
+        <a href="pubkey.asc" class="text-slate-300 hover:text-sky-300 transition-colors" data-i18n="key">Public signing key</a>
+        <span class="text-slate-700">/</span>
+        <a href="https://github.com/AnatoliaLabs/anatol-x-apt" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-sky-300 transition-colors" data-i18n="code">Source code</a>
+        <span class="text-slate-700">/</span>
+        <a href="https://anatolialabs.github.io/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-sky-300 transition-colors">Anatolia Labs</a>
+        <span class="text-slate-700">/</span>
+        <a href="https://anatolialabs.github.io/Anatol-X/" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-sky-300 transition-colors">Anatol-X</a>
+        <span class="text-slate-700">/</span>
+        <a href="mailto:anatoliaosf@proton.me" class="text-slate-300 hover:text-sky-300 transition-colors" data-i18n="contact">Contact</a>
+      </div>
     </div>
   </footer>
 
+  <!-- Inline File / Package Inspector Modal -->
+  <div id="modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-2xl rounded-xl border border-slate-700/80 bg-[#0d131f] shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="px-5 py-3.5 border-b border-slate-800 bg-[#0a0f1a] flex items-center justify-between gap-4">
+        <h3 id="modal-title" class="font-mono-index text-sm font-bold text-slate-100 truncate">Details</h3>
+        <button type="button" id="modal-close" class="px-2.5 py-1 rounded border border-slate-700 text-xs font-mono-index text-slate-300 hover:text-white hover:border-slate-500 cursor-pointer" data-i18n="close">Close</button>
+      </div>
+      <div id="modal-body" class="p-5 overflow-y-auto scrollbar-thin text-xs sm:text-sm space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
   <script>
-    const messages = {
-      en: {
-        title: 'Package Repository — Anatol-X',
-        description: 'Browse and download packages from the Anatol-X APT repository.',
-        navigation: 'Main navigation',
-        repoInfo: 'Repository information',
-        packages: 'Packages',
-        index: 'Package index',
-        eyebrow: '● Anatolia Labs · Open source',
-        hero: 'package repository.',
-        intro: 'Discover packages, explore version details, and download what you need. All in one place.',
-        explore: 'Explore packages',
-        source: 'Listed from the current APT index · stable / main',
-        search: 'Search packages...',
-        package: 'Package',
-        version: 'Version',
-        arch: 'Architecture',
-        size: 'Size',
-        loading: 'Loading packages…',
-        aptTitle: '◈ Stay updated with APT',
-        aptText: 'If the repository is already configured on your system, use APT to keep packages updated. Downloaded .deb files may require dependencies.',
-        repoTitle: '↗ Explore the repository',
-        repoText: 'This page shows packages from the active index. Browse repository files on ',
-        footer: '© Anatolia Labs · Anatol-X Package Repository',
-        key: 'Public signing key',
-        code: 'Source code',
-        empty: 'No matching packages found.',
-        download: '↓ Download',
-        downloadLabel: 'Download package: ',
-        deb: 'Debian package',
-        invalid: 'Invalid path',
-        count: 'packages',
-        error: 'Could not load the package list. Please try again later or browse the repository on GitHub.',
-        unavailable: 'Package index is currently unavailable.'
-      },
+    (() => {
+      // 1. Bilingual Dictionary (English prioritized as primary language)
+      const translations = {
+        en: {
+          title: 'Index of /anatol-x-apt — Anatol-X Package Repository',
+          description: 'Official APT package repository and mirror index for Anatol-X Linux by Anatolia Labs. Browse directories, verify GPG signatures, and download Debian packages.',
+          navigation: 'Main navigation',
+          statusOnline: 'mirror online',
+          navDirectory: 'Directory',
+          navPackages: 'Packages',
+          navSetup: 'APT Setup',
+          eyebrow: 'Anatolia Labs · Open source',
+          repoType: 'Official APT Package Archive',
+          heroTitle: 'package repository.',
+          intro: 'Discover packages, explore version details, and download what you need. All in one place.',
+          suiteLabel: 'Suite / Component',
+          archLabel: 'Architectures',
+          lastSyncLabel: 'Index Date',
+          gpgLabel: 'GPG Key',
+          indexOf: 'Index of',
+          colName: 'Name',
+          colModified: 'Last Modified',
+          colType: 'Type',
+          colSize: 'Size',
+          colAction: 'Action',
+          dirHint: 'Click folders to browse tree, or inspect raw metadata files inline.',
+          parentDir: 'Parent Directory',
+          dirType: 'Directory',
+          fileType: 'File',
+          debType: 'Debian Package',
+          inspect: 'Inspect',
+          open: 'Open',
+          explore: 'Explore packages',
+          source: 'Listed from the current APT index',
+          search: 'Search packages...',
+          archFilterLabel: 'Arch:',
+          filterAll: 'All',
+          package: 'Package',
+          version: 'Version',
+          architecture: 'Architecture',
+          section: 'Section',
+          size: 'Size',
+          loading: 'Loading packages…',
+          retentionNote: 'pool/ keeps the latest 2 versions per package',
+          setupTitle: 'Configure APT Repository (Debian / Anatol-X)',
+          setupDesc: 'Anatol-X systems connect automatically via /etc/apt/sources.list.d/anatol-x.sources with mandatory GPG verification (Signed-By).',
+          copyBtn: 'Copy',
+          copiedBtn: 'Copied!',
+          repositoryInfo: 'Repository information',
+          aptTitle: '◈ Stay updated with APT',
+          aptText: 'If the repository is already configured on your system, use APT to keep packages updated. Downloaded .deb files may require dependencies.',
+          repoTitle: '↗ Explore the repository',
+          repoText: 'This page shows packages from the active index. Browse directories and other repository files on ',
+          distroSummary: 'Built for Anatol-X Linux (Debian 13 Trixie · KDE Plasma 6 · Liquorix · Anatolium).',
+          footer: '© Anatolia Labs · Anatol-X Package Repository',
+          key: 'Public signing key',
+          code: 'Source code',
+          contact: 'Contact',
+          empty: 'No matching packages found.',
+          deb: 'Debian package',
+          download: '↓ Download',
+          details: 'Details',
+          downloadLabel: 'Download package: ',
+          invalid: 'Invalid path',
+          count: 'packages',
+          dirsLabel: 'dirs',
+          filesLabel: 'files',
+          error: 'Could not load the live package list; showing cached snapshot or browse on GitHub.',
+          errorCount: 'Package index is currently unavailable.',
+          close: 'Close',
+          installCmd: 'Install via APT',
+          checksums: 'Checksums & Integrity',
+          dependencies: 'Dependencies',
+          maintainer: 'Maintainer',
+          homepage: 'Homepage',
+          installedSize: 'Installed Size',
+          copyHash: 'Copy SHA256'
+        },
+        tr: {
+          title: 'Index of /anatol-x-apt — Anatol-X Paket Deposu',
+          description: 'Anatolia Labs tarafından geliştirilen Anatol-X Linux için resmi APT paket deposu ve yansı dizini. Dizinleri gezin, GPG imzalarını doğrulayın ve Debian paketlerini indirin.',
+          navigation: 'Ana menü',
+          statusOnline: 'yansı çevrimiçi',
+          navDirectory: 'Dizin',
+          navPackages: 'Paketler',
+          navSetup: 'APT Kurulumu',
+          eyebrow: 'Anatolia Labs · Açık kaynak',
+          repoType: 'Resmi APT Paket Arşivi',
+          heroTitle: 'paket deposu.',
+          intro: 'İhtiyacın olan paketleri keşfet, sürüm bilgilerini incele ve doğrudan indir. Her şey tek bir yerde.',
+          suiteLabel: 'Dal / Bileşen',
+          archLabel: 'Mimariler',
+          lastSyncLabel: 'İndeks Tarihi',
+          gpgLabel: 'GPG Anahtarı',
+          indexOf: 'Dizin:',
+          colName: 'Ad',
+          colModified: 'Son Değişiklik',
+          colType: 'Tür',
+          colSize: 'Boyut',
+          colAction: 'İşlem',
+          dirHint: 'Dizin ağacında gezinmek için klasörlere tıklayın veya ham dosyaları satır içi inceleyin.',
+          parentDir: 'Üst Dizin',
+          dirType: 'Dizin',
+          fileType: 'Dosya',
+          debType: 'Debian Paketi',
+          inspect: 'İncele',
+          open: 'Aç',
+          explore: 'Paketleri keşfet',
+          source: 'Güncel APT indeksinden listelenir',
+          search: 'Paket ara...',
+          archFilterLabel: 'Mimari:',
+          filterAll: 'Tümü',
+          package: 'Paket',
+          version: 'Sürüm',
+          architecture: 'Mimari',
+          section: 'Bölüm',
+          size: 'Boyut',
+          loading: 'Paket listesi yükleniyor…',
+          retentionNote: 'pool/ içinde her paket için en son 2 sürüm tutulur',
+          setupTitle: 'APT Deposunu Yapılandır (Debian / Anatol-X)',
+          setupDesc: 'Anatol-X sistemleri zorunlu GPG doğrulaması (Signed-By) ile /etc/apt/sources.list.d/anatol-x.sources üzerinden otomatik bağlanır.',
+          copyBtn: 'Kopyala',
+          copiedBtn: 'Kopyalandı!',
+          repositoryInfo: 'Depo bilgileri',
+          aptTitle: '◈ APT ile güncel kal',
+          aptText: 'Depo sisteminde zaten tanımlıysa paketleri APT ile güncelleyebilirsin. Doğrudan indirilen .deb dosyaları bağımlılık gerektirebilir.',
+          repoTitle: '↗ Depoyu incele',
+          repoText: 'Bu sayfa aktif indeksteki paketleri gösterir. Dizinleri ve diğer depo dosyalarını burada inceleyebilirsin: ',
+          distroSummary: 'Anatol-X Linux için geliştirildi (Debian 13 Trixie · KDE Plasma 6 · Liquorix · Anatolium).',
+          footer: '© Anatolia Labs · Anatol-X Paket Deposu',
+          key: 'Genel imza anahtarı',
+          code: 'Kaynak kodu',
+          contact: 'İletişim',
+          empty: 'Eşleşen paket bulunamadı.',
+          deb: 'Debian paketi',
+          download: '↓ İndir',
+          details: 'Detaylar',
+          downloadLabel: 'Paketi indir: ',
+          invalid: 'Geçersiz yol',
+          count: 'paket',
+          dirsLabel: 'dizin',
+          filesLabel: 'dosya',
+          error: 'Canlı paket listesi alınamadı; önbellek gösteriliyor veya GitHub üzerinden inceleyebilirsiniz.',
+          errorCount: 'Paket indeksi şu anda okunamıyor.',
+          close: 'Kapat',
+          installCmd: 'APT ile Kur',
+          checksums: 'Sağlama Toplamları ve Bütünlük',
+          dependencies: 'Bağımlılıklar',
+          maintainer: 'Geliştirici / Bakımcı',
+          homepage: 'Ana Sayfa',
+          installedSize: 'Kurulu Boyut',
+          copyHash: 'SHA256 Kopyala'
+        }
+      };
 
-      tr: {
-        title: 'Paket Deposu — Anatol-X',
-        description: 'Anatol-X APT deposundaki paketleri keşfedin ve indirin.',
-        navigation: 'Ana menü',
-        repoInfo: 'Depo bilgileri',
-        packages: 'Paketler',
-        index: 'Paket indeksi',
-        eyebrow: '● Anatolia Labs · Açık kaynak',
-        hero: 'paket deposu.',
-        intro: 'Paketleri keşfet, sürüm bilgilerini incele ve ihtiyacın olanları doğrudan indir.',
-        explore: 'Paketleri keşfet',
-        source: 'Güncel APT indeksinden listelenir · stable / main',
-        search: 'Paket ara...',
-        package: 'Paket',
-        version: 'Sürüm',
-        arch: 'Mimari',
-        size: 'Boyut',
-        loading: 'Paket listesi yükleniyor…',
-        aptTitle: '◈ APT ile güncel kal',
-        aptText: 'Depo sisteminde zaten tanımlıysa paketleri APT ile güncelleyebilirsin. İndirilen .deb dosyaları bağımlılık gerektirebilir.',
-        repoTitle: '↗ Depoyu incele',
-        repoText: 'Bu sayfa aktif indeksteki paketleri gösterir. Depo dosyalarını burada inceleyebilirsin: ',
-        footer: '© Anatolia Labs · Anatol-X Paket Deposu',
-        key: 'Genel imza anahtarı',
-        code: 'Kaynak kodu',
-        empty: 'Eşleşen paket bulunamadı.',
-        download: '↓ İndir',
-        downloadLabel: 'Paketi indir: ',
-        deb: 'Debian paketi',
-        invalid: 'Geçersiz yol',
-        count: 'paket',
-        error: 'Paket listesi yüklenemedi. Daha sonra tekrar dene veya depoyu GitHub üzerinden incele.',
-        unavailable: 'Paket indeksi şu anda okunamıyor.'
-      }
-    };
-
-    const logo = 'https://raw.githubusercontent.com/AnatoliaLabs/Anatol-X/main/assets/logo.png';
-
-    const icons = {
-      anatolium: '🌐',
-      'anatolx-desktop': '🖥️',
-      'anatolx-keyring': '🔑',
-      'anatolx-system': '⚙️',
-      'anatolx-welcome': '👋',
-      'ax-center': '🎛️',
-      cobblestone: '🎵',
-      forge: '🛠️',
-      nexo: '🚀'
-    };
-
-    const list = document.getElementById('list');
-    const count = document.getElementById('count');
-    const search = document.getElementById('search');
-
-    let stored = null;
-
-    try {
-      stored = localStorage.getItem('anatolx-apt-language');
-    } catch (_) {}
-
-    const browserLanguage =
-      navigator.language ||
-      (navigator.languages && navigator.languages[0]) ||
-      '';
-
-    let lang = stored === 'tr' || stored === 'en'
-      ? stored
-      : (/^tr(?:-|$)/i.test(browserLanguage) ? 'tr' : 'en');
-
-    let state = 'loading';
-    let packages = [];
-
-    function node(tag, cls, text) {
-      const el = document.createElement(tag);
-      el.className = cls;
-      el.textContent = text;
-      return el;
-    }
-
-    function setLanguage(next, save) {
-      lang = next;
-      const t = messages[lang];
-
-      document.documentElement.lang = lang;
-      document.title = t.title;
-      document.querySelector('meta[name="description"]').content = t.description;
-
-      document.querySelectorAll('[data-text]').forEach(el => {
-        el.textContent = t[el.dataset.text];
-      });
-
-      document.querySelectorAll('[data-label]').forEach(el => {
-        el.setAttribute('aria-label', t[el.dataset.label]);
-      });
-
-      search.placeholder = t.search;
-      search.setAttribute('aria-label', t.search);
-
-      for (const id of ['en', 'tr']) {
-        document.getElementById(id).setAttribute('aria-pressed', String(id === lang));
-      }
-
-      if (save) {
+      // Detect browser language: Turkish if browser is Turkish, otherwise English (with English priority)
+      function detectLanguage() {
         try {
-          localStorage.setItem('anatolx-apt-language', lang);
+          const saved = localStorage.getItem('anatol_apt_lang');
+          if (saved === 'tr' || saved === 'en') return saved;
         } catch (_) {}
+        const langs = Array.isArray(navigator.languages) && navigator.languages.length
+          ? navigator.languages
+          : [navigator.language || 'en'];
+        const primary = String(langs[0] || 'en');
+        return /^tr(?:-|$)/i.test(primary) ? 'tr' : 'en';
       }
 
-      render();
-    }
+      let lang = detectLanguage();
+      let t = translations[lang];
 
-    document.getElementById('en').addEventListener('click', () => {
-      setLanguage('en', true);
-    });
+      // 2. Embedded authentic fallback snapshot from dists/stable/main/binary-amd64/Packages
+      const FALLBACK_PACKAGES_RAW = `Package: anatol-x-store
+Version: 0.2.3
+Architecture: amd64
+Installed-Size: 11859
+Maintainer: Anatol-X Project
+Depends: packagekit, packagekit-tools, flatpak, libgtk-3-bin, libwebkit2gtk-4.1-0, libgtk-3-0
+Priority: optional
+Section: utils
+Filename: pool/main/a/anatol-x-store/anatol-x-store_0.2.3_amd64.deb
+Size: 3071544
+SHA256: 2444669959e0014d6db96e66f80411174227423a2ec2b736f33056b856244cf5
+SHA1: 1f5ef8b4645c36cbda9ca25f5dc742801f597df4
+MD5sum: 203037b1e7cd76772706ca87f1355f02
+Description: Anatol-X için Debian uygulama mağazası
+ Debian .deb ve Flatpak uygulamalarını keşfetmek ve yönetmek için Anatol-X masaüstü mağazası.
 
-    document.getElementById('tr').addEventListener('click', () => {
-      setLanguage('tr', true);
-    });
+Package: anatolium
+Version: 0.4.1-0.3~faz2
+Architecture: amd64
+Maintainer: Anatolia Labs
+Installed-Size: 367310
+Homepage: https://github.com/AnatoliaLabs
+Depends: fontconfig, hicolor-icon-theme, libatk-bridge2.0-0t64, libdrm2, libgbm1, libwayland-client0, libwayland-egl1, libxshmfence1, zlib1g
+Recommends: libavcodec63 | libavcodec62 | libavcodec61
+Provides: www-browser, gnome-www-browser
+Priority: optional
+Section: web
+Filename: pool/main/a/anatolium/anatolium_0.4.1-0.3~faz2_amd64.deb
+Size: 101440404
+SHA256: 917444e0f24529eb905efd296d2637711f1fd02ec8f424421de88ee67628a31b
+SHA1: 1bae36244d51d38c448f79eabc470c30b46
+MD5sum: d59bcea495c0961ba23519222adb17f1
+Description: Anatolia Labs web browser based on Firefox ESR
+ Anatolium, Anatolia Labs'in Firefox ESR motoru üzerine kurulu web tarayıcısıdır. Mozilla'nın resmî ESR 153.6.0 ikilisi değiştirilmeden kullanılır; üzerine Anatolium'un kendi arayüzü eklenir: iki satırlı veya tek satırlı gezinme düzeni, on renk paletli tema motoru, komut paleti, çalışma alanları ve yerel başlangıç sayfası.
+ .
+ Anatolium is a web browser built on the unmodified official Mozilla Firefox ESR 153.6.0 binary with an original interface layer. The built-in updater is disabled; security updates arrive as a new tested Anatolium package.
 
-    function parse(text) {
-      return text.replace(/\r\n/g, '\n').trim().split(/\n\s*\n/).map(block => {
-        const item = {};
+Package: anatolx-desktop
+Version: 1.0.0~pre2
+Architecture: all
+Installed-Size: 812
+Maintainer: Anatolia Labs
+Homepage: https://github.com/AnatoliaLabs
+Depends: anatolx-system (>= 1.0.0~pre2), anatolx-keyring (>= 1.0.0~pre2), kde-plasma-desktop, plasma-workspace, sddm, sddm-theme-breeze, x11-xkb-utils, console-setup
+Recommends: anatolium, ax-center, anatolx-welcome, cobblestone, forge, nexo, dolphin, konsole, ark, kate, kde-spectacle, gwenview, qt-style-kvantum, flatpak, pipewire-audio, network-manager, power-profiles-daemon
+Priority: optional
+Section: metapackages
+Filename: pool/main/a/anatolx-desktop/anatolx-desktop_1.0.0~pre2_all.deb
+Size: 640600
+SHA256: dfd5cebbb7ad8182458168310f0bef2572f64615b0f286860a4de2c544a8e870
+SHA1: 1886aa9493935275c52b780127f491f3d8f41541
+MD5sum: bb67c107ef99f3952a933ab1dba42db7
+Description: Anatol-X KDE Plasma 6 masaüstü ortamı meta-paketi ve varsayılanları
+ Anatol-X masaüstü ortamının varsayılan yapılandırmalarını (/etc/xdg, KInfoCenter sürüm bilgisi, SDDM Breeze yapılandırması, başlat menüsü logosu ve standart uygulama önerilerini) içerir.
+ .
+ Yeni masaüstü bileşenleri veya sistem geneli KDE/GTK ayar güncellemeleri bu paket üzerinden mevcut kullanıcılara ulaştırılır.
 
-        for (const line of block.split('\n')) {
-          if (/^\s/.test(line)) continue;
+Package: anatolx-keyring
+Version: 1.0.0~pre2
+Architecture: all
+Installed-Size: 36
+Maintainer: Anatolia Labs
+Homepage: https://github.com/AnatoliaLabs/anatol-x-apt
+Depends: gpgv | gpg, ca-certificates
+Priority: important
+Section: misc
+Filename: pool/main/a/anatolx-keyring/anatolx-keyring_1.0.0~pre2_all.deb
+Size: 4652
+SHA256: 8e4595a9dd51d9ff7d7f9bd70d252a707d487c2afa1d9d9ae7b05d1cb9ffecb1
+SHA1: 98e935bb5011dc878bd347635fe6ac61b5184870
+MD5sum: 889d19fb9b644c07e27273c0c514334b
+Description: Anatol-X resmi APT deposu GPG anahtarlığı ve kaynak tanımı
+ Anatol-X Linux dağıtımının resmi paket deposu (anatol-x-apt) için imzalama anahtarını (/usr/share/keyrings/anatol-x-archive-keyring.gpg) ve APT kaynak yapılandırmasını (/etc/apt/sources.list.d/anatol-x.sources) sağlar. Anahtar yenilemeleri veya depo adresi güncellemeleri bu paket üzerinden kullanıcılara ulaştırılır.
 
-          const n = line.indexOf(':');
+Package: anatolx-system
+Version: 1.0.0~pre2
+Architecture: all
+Installed-Size: 244
+Maintainer: Anatolia Labs
+Homepage: https://github.com/AnatoliaLabs
+Depends: anatolx-keyring (>= 1.0.0~pre2), base-files, apt, unattended-upgrades
+Recommends: nala, zram-tools, timeshift, btrfs-progs, power-profiles-daemon, network-manager, console-setup, x11-xkb-utils
+Priority: important
+Section: admin
+Filename: pool/main/a/anatolx-system/anatolx-system_1.0.0~pre2_all.deb
+Size: 71496
+SHA256: 678565c850426846732ca872b3802c108187582dd21b85bb5edb432adb12caab
+SHA1: d5c9cf71ee0f681bc585000ee030e63289e550b2
+MD5sum: ce2c2f553cad65dc31bf1e12eb052e8d
+Description: Anatol-X çekirdek sistem yapılandırması, APT önceliği ve sürüm yönetimi
+ Anatol-X Linux dağıtımının çekirdek sistem katmanıdır:
+ - Dağıtım sürüm kimliğini (/etc/os-release, /usr/lib/os-release) dpkg-divert ile Debian güncellemelerine karşı korur ve yeni Anatol-X sürümlerine yükseltir.
+ - Anatol-X APT deposuna en yüksek önceliği (Pin-Priority: 995) verir.
+ - SDDM klavye düzeni eşitlemesi, ZRAM, GRUB, Nala ve tek seferlik sistem göç (migration) betiklerini yönetir.
 
-          if (n > 0) {
-            item[line.slice(0, n)] = line.slice(n + 1).trim();
+Package: anatolx-welcome
+Version: 0.3.0
+Architecture: all
+Installed-Size: 2210
+Maintainer: Anatol-X community contributors
+Depends: python3 (>= 3.9), python3-pyqt6, pkexec
+Priority: optional
+Section: utils
+Filename: pool/main/a/anatolx-welcome/anatolx-welcome_0.3.0_all.deb
+Size: 2210240
+SHA256: 1192e5e14583400c4d5a3e7fb2bdb1b8926190732172966cc212c6030da73833
+SHA1: 6b9b1ba7223466c8637e91c737fd16ba77ceffbd
+MD5sum: 404c08663f28e7d3ee9466f6f00407a9
+Description: Anatol-X welcome center with refreshed interface
+ Existing Anatol-X welcome center with a redesigned Qt interface.
+
+Package: ax-center
+Version: 0.6.4
+Architecture: all
+Installed-Size: 680
+Depends: python3 (>= 3.11), python3-pyqt6, pkexec, polkitd
+Recommends: timeshift, power-profiles-daemon, flatpak, nala, grub-btrfs, btrfs-progs
+Suggests: gnome-disk-utility
+Homepage: https://anatol-x.org
+Priority: optional
+Section: admin
+Filename: pool/main/a/ax-center/ax-center_0.6.4_all.deb
+Size: 103712
+SHA256: 63ed74c3e094e388e750ee288167b422aa6e784aef417a5357a55297453883e2
+SHA1: 4ded340152bba3e49b92c97a88c727aea6e0c32c
+MD5sum: 1025f08e2b1166c838b9bca5a1aee9c3
+Description: Anatol-X denetim masası
+ AX-Center, Anatol-X'in tek denetim masasıdır: adaptif modlar, Timeshift yedekleri, sürücü tespiti, güncellemeler ve sistem ayarları tek arayüzde.
+ .
+ Arayüz yetkisiz çalışır; root gereken işler /usr/libexec/anatol-helper üzerinden polkit ile ve dar bir komut listesiyle yapılır. Aynı işlevler anatol-context ve anatol-snapshot komutlarıyla terminalden de kullanılabilir.
+
+Package: cobblestone
+Version: 5.2.3
+Architecture: amd64
+Installed-Size: 25364
+Depends: libmpv2, libgtk-3-0, libepoxy0, libglib2.0-0, libstdc++6, libc6 (>= 2.39), xdg-utils, xdg-user-dirs
+Recommends: appstream, xdg-desktop-portal-gtk | xdg-desktop-portal-kde
+Maintainer: C-Stone Labs
+Priority: optional
+Section: sound
+Filename: pool/main/c/cobblestone/cobblestone_5.2.3_amd64.deb
+Size: 8237708
+SHA256: 72a675baa24e805b6da2a903407f7ad7a0d36112c39257dcaacfe4d202457096
+SHA1: d7f3b0076146bf73a244e5d478a85db8c852ad0c
+MD5sum: 3086e3ac01f1128f1ec6d649f9f821e8
+Description: Reklamsız, çevrimdışı yerel müzik çalar
+ Cobblestone, yerel müzik arşiviniz için reklamsız ve hesapsız bir oynatıcıdır. MP3, FLAC, OGG/Opus, M4A ve WAV destekler; albüm kapağı okuma/yazma, 10 bant ekolayzır ve MPRIS masaüstü entegrasyonu sunar.
+ .
+ İnternet bağlantısı gerektirmez, hiçbir veri toplamaz.
+
+Package: forge
+Version: 0.1.0
+Architecture: amd64
+Installed-Size: 28017
+Maintainer: FORGE
+Depends: libwebkit2gtk-4.1-0, libgtk-3-0
+Priority: optional
+Section: utils
+Filename: pool/main/f/forge/forge_0.1.0_amd64.deb
+Size: 4132736
+SHA256: 6126c3db4dc0c6720113118b3d97c569031b7f3fc25061d4ebf0335d5b810393
+SHA1: 5c196ad0fcd3639c7cd30e0bd7ade7038e82f61a
+MD5sum: 1aa58987a04407720ec297ebfe35bbe5
+Description: FORGE developer workstation foundation
+ (none)
+
+Package: nexo
+Version: 1.11.1-1
+Architecture: all
+Depends: xdg-utils
+Recommends: fonts-dejavu-core, libgl1, chromium | chromium-browser | google-chrome-stable | brave-browser | microsoft-edge | vivaldi-stable | epiphany-browser | firefox | firefox-esr | www-browser
+Installed-Size: 720
+Maintainer: NEXO Developer Team
+Homepage: https://example.org/nexo
+Priority: optional
+Section: games
+Filename: pool/main/n/nexo/nexo_1.11.1-1_all.deb
+Size: 378488
+SHA256: 275ceae59ac9513c7e5023e6d7999d42c291ef84e9f8436f19bf12ae5cb4817a
+SHA1: 51f1dc2542fdbd0d70a609462f6de5519ae57597
+MD5sum: cd09751341dccf8177479ca3fb8e37d1
+Description: Uzay savunma arcade oyunu
+ Evrenin son enerji çekirdeğini koruduğunuz hızlı tempolu bir arcade savunma oyunudur. Çekirdeğin etrafında dönen kalkanı yönlendirip göktaşlarını sektirin, ÖZ kazanın, atölyede güçlenin.
+ .
+ Özellikler:
+ - 17 göktaşı türü, 4 oyun modu, 4 boss tipi
+ - 19 kalıcı yükseltme, 7 kalkan teması, 30 başarım
+ - 9 güçlendirme, NOVA patlaması, kombo ve ateş modu
+ - Fare, klavye ve dokunmatik destekli; tamamen çevrimdışı
+ .
+ Oyun HTML5 Canvas ile yazılmıştır ve kurulu bir tarayıcıda uygulama modunda çalışır.`;
+
+      const FALLBACK_PUBKEY = `-----BEGIN PGP PUBLIC KEY BLOCK-----
+mDMEavwcRRYJKwYBBAHaRw8BAQdAl08KR63VAz7HlL0uJIXVavnqEBZPooXEeVH9
+h8f0CHO0NEFuYXRvbC1YIEFyY2hpdmUgU2lnbmluZyBLZXkgPGFuYXRvbGlhb3Nm
+QHByb3Rvbi5tZT6IrwQTFgoAVxYhBOM3q/6QwxL42nNTwoAmfQAoGsqLBQJq/BxF
+GxSAAAAAAAQADm1hbnUyLDIuNSsxLjEyLDMsMgIbAwULCQgHAgIiAgYVCgkICwIE
+FgIDAQIeBwIXgAAKCRCAJn0AKBrKixjFAP4/w+Av1f0LseHlFQOlsfNSSNSx4R5q
+P9/71ELOOurtvgEA4SEPjMso6p+dh7Uuu2IeEm9/IokbgUmRKVPn1SQPjAM=
+=IRSt
+-----END PGP PUBLIC KEY BLOCK-----`;
+
+      const FALLBACK_CONF_DIST = `Origin: Anatol-X
+Label: Anatol-X
+Suite: stable
+Codename: stable
+Version: 1.0
+Architectures: amd64
+Components: main
+SignWith: 80267D00281ACA8B`;
+
+      // State
+      let packages = [];
+      let activeSection = 'all_sections';
+      let activeArch = 'all_archs';
+      let sortBy = 'Package';
+      let sortDir = 1;
+      let currentDirPath = '/';
+      let lastReleaseDate = '18-Dec-2026 18:08 UTC';
+      let rawPackagesCache = FALLBACK_PACKAGES_RAW;
+
+      // DOM elements
+      const listEl = document.getElementById('list');
+      const countEl = document.getElementById('count');
+      const searchEl = document.getElementById('search');
+      const sectionFiltersEl = document.getElementById('section-filters');
+      const dirTbodyEl = document.getElementById('dir-tbody');
+      const dirBreadcrumbEl = document.getElementById('dir-breadcrumb');
+      const dirStatsEl = document.getElementById('dir-stats');
+      const releaseDateEl = document.getElementById('release-date');
+      const modalEl = document.getElementById('modal');
+      const modalTitleEl = document.getElementById('modal-title');
+      const modalBodyEl = document.getElementById('modal-body');
+
+      // Helpers
+      function formatBytes(bytes) {
+        const n = Number(bytes);
+        if (!Number.isFinite(n) || n < 0) return '-';
+        if (n < 1024) return n + ' B';
+        if (n < 1024 * 1024) return (n / 1024).toFixed(1) + ' KiB';
+        return (n / (1024 * 1024)).toFixed(2) + ' MiB';
+      }
+
+      function safePath(path) {
+        if (!path || typeof path !== 'string') return null;
+        if (path.startsWith('/') || path.includes('..') || /^[a-z]+:/i.test(path)) return null;
+        return path;
+      }
+
+      function parsePackages(text) {
+        return text
+          .replace(/\r\n/g, '\n')
+          .trim()
+          .split(/\n\s*\n/)
+          .map(block => {
+            const item = { _raw: block };
+            let currentKey = null;
+            for (const line of block.split('\n')) {
+              if (/^\s/.test(line) && currentKey) {
+                const extra = line.trim();
+                item[currentKey + '_full'] = (item[currentKey + '_full'] || item[currentKey] || '') + '\n' + (extra === '.' ? '' : extra);
+                continue;
+              }
+              const colon = line.indexOf(':');
+              if (colon > 0) {
+                const key = line.slice(0, colon).trim();
+                const val = line.slice(colon + 1).trim();
+                item[key] = val;
+                currentKey = key;
+              }
+            }
+            return item;
+          })
+          .filter(p => p.Package && p.Filename);
+      }
+
+      // Build virtual mirror directory tree dynamically from real repo structure + parsed packages
+      function buildDirectoryTree() {
+        const root = {
+          name: '',
+          type: 'dir',
+          modified: lastReleaseDate,
+          children: {
+            conf: {
+              name: 'conf',
+              type: 'dir',
+              modified: '17-Dec-2026 18:35',
+              children: {
+                distributions: { name: 'distributions', type: 'file', path: 'conf/distributions', size: 142, modified: '17-Dec-2026 18:35', preview: FALLBACK_CONF_DIST },
+                options: { name: 'options', type: 'file', path: 'conf/options', size: 8, modified: '17-Dec-2026 18:35', preview: 'verbose\n' }
+              }
+            },
+            dists: {
+              name: 'dists',
+              type: 'dir',
+              modified: lastReleaseDate,
+              children: {
+                stable: {
+                  name: 'stable',
+                  type: 'dir',
+                  modified: lastReleaseDate,
+                  children: {
+                    InRelease: { name: 'InRelease', type: 'file', path: 'dists/stable/InRelease', size: 1164, modified: lastReleaseDate },
+                    Release: { name: 'Release', type: 'file', path: 'dists/stable/Release', size: 887, modified: lastReleaseDate },
+                    'Release.gpg': { name: 'Release.gpg', type: 'file', path: 'dists/stable/Release.gpg', size: 228, modified: lastReleaseDate },
+                    main: {
+                      name: 'main',
+                      type: 'dir',
+                      modified: lastReleaseDate,
+                      children: {
+                        'binary-amd64': {
+                          name: 'binary-amd64',
+                          type: 'dir',
+                          modified: lastReleaseDate,
+                          children: {
+                            Packages: { name: 'Packages', type: 'file', path: 'dists/stable/main/binary-amd64/Packages', size: rawPackagesCache.length, modified: lastReleaseDate, preview: rawPackagesCache },
+                            'Packages.gz': { name: 'Packages.gz', type: 'file', path: 'dists/stable/main/binary-amd64/Packages.gz', size: 4291, modified: lastReleaseDate },
+                            Release: { name: 'Release', type: 'file', path: 'dists/stable/main/binary-amd64/Release', size: 98, modified: lastReleaseDate }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            pool: {
+              name: 'pool',
+              type: 'dir',
+              modified: lastReleaseDate,
+              children: {}
+            },
+            scripts: {
+              name: 'scripts',
+              type: 'dir',
+              modified: '17-Dec-2026 18:35',
+              children: {
+                'add-package.sh': { name: 'add-package.sh', type: 'file', path: 'scripts/add-package.sh', size: 1189, modified: '17-Dec-2026 18:35' }
+              }
+            },
+            'README.md': { name: 'README.md', type: 'file', path: 'README.md', size: 1679, modified: '17-Dec-2026 18:35' },
+            'pubkey.asc': { name: 'pubkey.asc', type: 'file', path: 'pubkey.asc', size: 464, modified: '17-Dec-2026 18:35', preview: FALLBACK_PUBKEY }
+          }
+        };
+
+        // Populate pool/ tree dynamically from APT Packages
+        for (const p of packages) {
+          const safe = safePath(p.Filename);
+          if (!safe) continue;
+          const parts = safe.split('/');
+          let cursor = root;
+          for (let i = 0; i < parts.length; i++) {
+            const part = parts[i];
+            const isLast = i === parts.length - 1;
+            if (isLast) {
+              cursor.children[part] = {
+                name: part,
+                type: 'deb',
+                path: safe,
+                size: Number(p.Size) || 0,
+                modified: lastReleaseDate,
+                pkg: p
+              };
+            } else {
+              if (!cursor.children[part]) {
+                cursor.children[part] = {
+                  name: part,
+                  type: 'dir',
+                  modified: lastReleaseDate,
+                  children: {}
+                };
+              }
+              cursor = cursor.children[part];
+            }
+          }
+        }
+        return root;
+      }
+
+      function getNodeAtPath(tree, pathStr) {
+        const clean = pathStr.replace(/^\/+|\/+$/g, '');
+        if (!clean) return tree;
+        const parts = clean.split('/');
+        let curr = tree;
+        for (const part of parts) {
+          if (curr && curr.children && curr.children[part]) {
+            curr = curr.children[part];
+          } else {
+            return tree;
+          }
+        }
+        return curr;
+      }
+
+      function renderDirectory() {
+        const tree = buildDirectoryTree();
+        let node = getNodeAtPath(tree, currentDirPath);
+        if (!node || node.type !== 'dir') {
+          currentDirPath = '/';
+          node = tree;
+        }
+
+        // Render breadcrumb
+        const parts = currentDirPath.replace(/^\/+|\/+$/g, '').split('/').filter(Boolean);
+        dirBreadcrumbEl.replaceChildren();
+
+        const rootBtn = document.createElement('button');
+        rootBtn.type = 'button';
+        rootBtn.textContent = 'anatol-x-apt/';
+        rootBtn.className = 'hover:text-sky-300 underline decoration-slate-700 underline-offset-4 cursor-pointer';
+        rootBtn.addEventListener('click', () => {
+          currentDirPath = '/';
+          renderDirectory();
+        });
+        dirBreadcrumbEl.append(rootBtn);
+
+        let accum = '';
+        parts.forEach((part, idx) => {
+          accum += '/' + part;
+          const targetPath = accum + '/';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = part + '/';
+          btn.className = idx === parts.length - 1
+            ? 'text-sky-300 font-semibold cursor-default'
+            : 'hover:text-sky-300 underline decoration-slate-700 underline-offset-4 cursor-pointer';
+          if (idx < parts.length - 1) {
+            btn.addEventListener('click', () => {
+              currentDirPath = targetPath;
+              renderDirectory();
+            });
+          }
+          dirBreadcrumbEl.append(btn);
+        });
+
+        // Sort children: dirs first alphabetically, then files alphabetically
+        const entries = Object.values(node.children || {}).sort((a, b) => {
+          if (a.type === 'dir' && b.type !== 'dir') return -1;
+          if (a.type !== 'dir' && b.type === 'dir') return 1;
+          return a.name.localeCompare(b.name);
+        });
+
+        const dirCount = entries.filter(e => e.type === 'dir').length;
+        const fileCount = entries.length - dirCount;
+        dirStatsEl.textContent = `${dirCount} ${t.dirsLabel}, ${fileCount} ${t.filesLabel}`;
+
+        dirTbodyEl.replaceChildren();
+
+        // Parent directory row (../)
+        if (parts.length > 0) {
+          const parentPath = '/' + parts.slice(0, -1).join('/') + (parts.length > 1 ? '/' : '');
+          const tr = document.createElement('tr');
+          tr.className = 'mirror-row cursor-pointer';
+          tr.addEventListener('click', () => {
+            currentDirPath = parentPath;
+            renderDirectory();
+          });
+
+          const tdName = document.createElement('td');
+          tdName.className = 'py-2.5 px-4 sm:px-5 text-sky-300 font-semibold';
+          tdName.textContent = '../';
+
+          const tdMod = document.createElement('td');
+          tdMod.className = 'py-2.5 px-4 text-slate-500 hidden sm:table-cell';
+          tdMod.textContent = '-';
+
+          const tdType = document.createElement('td');
+          tdType.className = 'py-2.5 px-4 text-slate-500 hidden md:table-cell';
+          tdType.textContent = t.parentDir;
+
+          const tdSize = document.createElement('td');
+          tdSize.className = 'py-2.5 px-4 text-right text-slate-500';
+          tdSize.textContent = '-';
+
+          const tdAct = document.createElement('td');
+          tdAct.className = 'py-2.5 px-4 sm:px-5 text-right text-slate-400';
+          tdAct.textContent = '↵';
+
+          tr.append(tdName, tdMod, tdType, tdSize, tdAct);
+          dirTbodyEl.append(tr);
+        }
+
+        for (const item of entries) {
+          const tr = document.createElement('tr');
+          tr.className = 'mirror-row';
+
+          const tdName = document.createElement('td');
+          tdName.className = 'py-2.5 px-4 sm:px-5';
+
+          const nameWrap = document.createElement('div');
+          nameWrap.className = 'flex items-center gap-2.5';
+
+          const iconSpan = document.createElement('span');
+          iconSpan.className = 'shrink-0';
+          if (item.type === 'dir') {
+            iconSpan.textContent = '📁';
+          } else if (item.type === 'deb') {
+            iconSpan.textContent = '📦';
+          } else if (item.name.endsWith('.asc') || item.name.endsWith('.gpg') || item.name === 'InRelease') {
+            iconSpan.textContent = '🔑';
+          } else {
+            iconSpan.textContent = '📄';
+          }
+
+          if (item.type === 'dir') {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = item.name + '/';
+            btn.className = 'text-sky-300 hover:text-sky-200 font-semibold hover:underline underline-offset-4 cursor-pointer text-left';
+            btn.addEventListener('click', () => {
+              currentDirPath = (currentDirPath === '/' ? '' : currentDirPath.replace(/\/+$/, '')) + '/' + item.name + '/';
+              renderDirectory();
+            });
+            nameWrap.append(iconSpan, btn);
+          } else if (item.type === 'deb') {
+            const a = document.createElement('a');
+            a.href = item.path;
+            a.textContent = item.name;
+            a.className = 'text-emerald-300 hover:text-emerald-200 hover:underline underline-offset-4 break-all';
+            nameWrap.append(iconSpan, a);
+          } else {
+            const a = document.createElement('a');
+            a.href = item.path;
+            a.textContent = item.name;
+            a.className = 'text-slate-200 hover:text-sky-300 hover:underline underline-offset-4 break-all';
+            nameWrap.append(iconSpan, a);
+          }
+
+          tdName.append(nameWrap);
+
+          const tdMod = document.createElement('td');
+          tdMod.className = 'py-2.5 px-4 text-slate-400 whitespace-nowrap hidden sm:table-cell';
+          tdMod.textContent = item.modified || '-';
+
+          const tdType = document.createElement('td');
+          tdType.className = 'py-2.5 px-4 text-slate-400 whitespace-nowrap hidden md:table-cell';
+          tdType.textContent = item.type === 'dir' ? t.dirType : (item.type === 'deb' ? t.debType : t.fileType);
+
+          const tdSize = document.createElement('td');
+          tdSize.className = 'py-2.5 px-4 text-right text-slate-300 whitespace-nowrap';
+          tdSize.textContent = item.type === 'dir' ? '-' : formatBytes(item.size);
+
+          const tdAct = document.createElement('td');
+          tdAct.className = 'py-2.5 px-4 sm:px-5 text-right whitespace-nowrap';
+
+          if (item.type === 'dir') {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = t.open + ' →';
+            btn.className = 'text-xs text-slate-400 hover:text-sky-300 cursor-pointer';
+            btn.addEventListener('click', () => {
+              currentDirPath = (currentDirPath === '/' ? '' : currentDirPath.replace(/\/+$/, '')) + '/' + item.name + '/';
+              renderDirectory();
+            });
+            tdAct.append(btn);
+          } else if (item.type === 'deb' && item.pkg) {
+            const wrap = document.createElement('div');
+            wrap.className = 'inline-flex items-center gap-2';
+
+            const infoBtn = document.createElement('button');
+            infoBtn.type = 'button';
+            infoBtn.textContent = t.inspect;
+            infoBtn.className = 'px-2 py-0.5 rounded border border-slate-700 text-[11px] text-slate-300 hover:border-sky-400/60 hover:text-sky-300 cursor-pointer';
+            infoBtn.addEventListener('click', () => openPackageModal(item.pkg));
+
+            const dl = document.createElement('a');
+            dl.href = item.path;
+            dl.textContent = '↓ .deb';
+            dl.className = 'px-2 py-0.5 rounded border border-emerald-500/35 bg-emerald-500/10 text-[11px] text-emerald-300 hover:bg-emerald-500/20';
+
+            wrap.append(infoBtn, dl);
+            tdAct.append(wrap);
+          } else {
+            const wrap = document.createElement('div');
+            wrap.className = 'inline-flex items-center gap-2';
+
+            const viewBtn = document.createElement('button');
+            viewBtn.type = 'button';
+            viewBtn.textContent = t.inspect;
+            viewBtn.className = 'px-2 py-0.5 rounded border border-slate-700 text-[11px] text-slate-300 hover:border-sky-400/60 hover:text-sky-300 cursor-pointer';
+            viewBtn.addEventListener('click', () => openFileModal(item));
+
+            const rawLink = document.createElement('a');
+            rawLink.href = item.path;
+            rawLink.textContent = '↓';
+            rawLink.title = t.download;
+            rawLink.className = 'px-2 py-0.5 rounded border border-slate-700 text-[11px] text-slate-300 hover:border-sky-400/60 hover:text-sky-300';
+
+            wrap.append(viewBtn, rawLink);
+            tdAct.append(wrap);
+          }
+
+          tr.append(tdName, tdMod, tdType, tdSize, tdAct);
+          dirTbodyEl.append(tr);
+        }
+      }
+
+      // Render Section Filter Pills
+      function renderSectionFilters() {
+        const sections = Array.from(new Set(packages.map(p => p.Section || 'other'))).sort();
+        sectionFiltersEl.replaceChildren();
+
+        const makePill = (key, label) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.textContent = label;
+          const active = activeSection === key;
+          btn.className = active
+            ? 'px-2.5 py-1 rounded border border-sky-500/40 bg-sky-500/15 text-sky-200 cursor-pointer'
+            : 'px-2.5 py-1 rounded border border-slate-800 bg-slate-900/80 text-slate-400 hover:text-slate-200 cursor-pointer';
+          btn.addEventListener('click', () => {
+            activeSection = key;
+            renderSectionFilters();
+            renderPackages();
+          });
+          return btn;
+        };
+
+        sectionFiltersEl.append(makePill('all_sections', t.filterAll));
+        for (const sec of sections) {
+          sectionFiltersEl.append(makePill(sec, sec));
+        }
+      }
+
+      // Render Packages Table
+      function renderPackages() {
+        const q = searchEl.value.trim().toLocaleLowerCase(lang);
+
+        let shown = packages.filter(p => {
+          if (activeSection !== 'all_sections' && (p.Section || 'other') !== activeSection) return false;
+          if (activeArch !== 'all_archs' && p.Architecture !== activeArch) return false;
+          if (!q) return true;
+          const hay = [p.Package, p.Description_full || p.Description || '', p.Section || '', p.Maintainer || '']
+            .join(' ')
+            .toLocaleLowerCase(lang);
+          return hay.includes(q);
+        });
+
+        shown.sort((a, b) => {
+          if (sortBy === 'Size') {
+            return ((Number(a.Size) || 0) - (Number(b.Size) || 0)) * sortDir;
+          }
+          const va = String(a[sortBy] || '');
+          const vb = String(b[sortBy] || '');
+          return va.localeCompare(vb, lang) * sortDir;
+        });
+
+        listEl.replaceChildren();
+
+        if (!shown.length) {
+          const tr = document.createElement('tr');
+          const td = document.createElement('td');
+          td.colSpan = 6;
+          td.className = 'py-10 text-center text-slate-400 font-mono-index text-xs';
+          td.textContent = t.empty;
+          tr.append(td);
+          listEl.append(tr);
+        } else {
+          for (const p of shown) {
+            const tr = document.createElement('tr');
+            tr.className = 'mirror-row group';
+
+            // Col 1: Package + Description
+            const tdPkg = document.createElement('td');
+            tdPkg.className = 'py-3.5 px-4 sm:px-5 align-top';
+
+            const nameRow = document.createElement('div');
+            nameRow.className = 'flex items-center gap-2';
+
+            const pkgBtn = document.createElement('button');
+            pkgBtn.type = 'button';
+            pkgBtn.textContent = p.Package;
+            pkgBtn.className = 'font-mono-index font-bold text-slate-100 group-hover:text-sky-300 transition-colors cursor-pointer text-left';
+            pkgBtn.addEventListener('click', () => openPackageModal(p));
+
+            if (p.Priority === 'important') {
+              const pri = document.createElement('span');
+              pri.textContent = 'core';
+              pri.className = 'px-1.5 py-0.5 rounded text-[10px] font-mono-index bg-amber-500/10 text-amber-300 border border-amber-500/25';
+              nameRow.append(pkgBtn, pri);
+            } else {
+              nameRow.append(pkgBtn);
+            }
+
+            const descEl = document.createElement('p');
+            descEl.textContent = p.Description || t.deb;
+            descEl.className = 'text-xs text-slate-400 mt-0.5 line-clamp-2 max-w-md';
+
+            tdPkg.append(nameRow, descEl);
+
+            // Col 2: Version
+            const tdVer = document.createElement('td');
+            tdVer.className = 'py-3.5 px-4 align-top font-mono-index text-xs text-slate-200 whitespace-nowrap';
+            tdVer.textContent = p.Version || '-';
+
+            // Col 3: Architecture
+            const tdArch = document.createElement('td');
+            tdArch.className = 'py-3.5 px-4 align-top font-mono-index text-xs whitespace-nowrap hidden sm:table-cell';
+            const archBadge = document.createElement('span');
+            archBadge.textContent = p.Architecture || '-';
+            archBadge.className = p.Architecture === 'amd64'
+              ? 'px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20'
+              : 'px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700';
+            tdArch.append(archBadge);
+
+            // Col 4: Section
+            const tdSec = document.createElement('td');
+            tdSec.className = 'py-3.5 px-4 align-top font-mono-index text-xs text-slate-400 whitespace-nowrap hidden lg:table-cell';
+            tdSec.textContent = p.Section || '-';
+
+            // Col 5: Size
+            const tdSize = document.createElement('td');
+            tdSize.className = 'py-3.5 px-4 align-top text-right font-mono-index text-xs text-slate-300 whitespace-nowrap';
+            tdSize.textContent = formatBytes(p.Size);
+
+            // Col 6: Actions
+            const tdAct = document.createElement('td');
+            tdAct.className = 'py-3.5 px-4 sm:px-5 align-top text-right whitespace-nowrap';
+
+            const actWrap = document.createElement('div');
+            actWrap.className = 'inline-flex items-center gap-2';
+
+            const detailsBtn = document.createElement('button');
+            detailsBtn.type = 'button';
+            detailsBtn.textContent = t.details;
+            detailsBtn.className = 'px-2.5 py-1.5 rounded-lg border border-slate-700/80 bg-slate-900 hover:border-sky-400/60 text-xs font-mono-index text-slate-300 hover:text-sky-300 transition-colors cursor-pointer';
+            detailsBtn.addEventListener('click', () => openPackageModal(p));
+            actWrap.append(detailsBtn);
+
+            const path = safePath(p.Filename);
+            if (path) {
+              const dl = document.createElement('a');
+              dl.href = path;
+              dl.textContent = t.download;
+              dl.setAttribute('aria-label', t.downloadLabel + p.Package);
+              dl.className = 'px-3 py-1.5 rounded-lg border border-sky-500/40 bg-sky-500/10 hover:bg-sky-400 hover:text-slate-950 text-xs font-semibold text-sky-300 transition-colors';
+              actWrap.append(dl);
+            } else {
+              const inv = document.createElement('span');
+              inv.textContent = t.invalid;
+              inv.className = 'text-xs text-rose-400 font-mono-index';
+              actWrap.append(inv);
+            }
+
+            tdAct.append(actWrap);
+            tr.append(tdPkg, tdVer, tdArch, tdSec, tdSize, tdAct);
+            listEl.append(tr);
           }
         }
 
-        return item;
-      }).filter(p => p.Package && p.Filename);
-    }
-
-    function safeFile(path) {
-      const parts = path.split('/');
-
-      if (
-        parts[0] !== 'pool' ||
-        parts.some(p => !p || p === '.' || p === '..' || p.includes('\\')) ||
-        !path.endsWith('.deb')
-      ) {
-        return null;
+        countEl.textContent = `${shown.length} / ${packages.length} ${t.count} · stable / main`;
       }
 
-      return parts.map(encodeURIComponent).join('/');
-    }
-
-    function size(value) {
-      const n = Number(value);
-
-      if (!Number.isFinite(n) || n <= 0) return '—';
-
-      return n >= 1048576
-        ? (n / 1048576).toFixed(1) + ' MiB'
-        : (n / 1024).toFixed(1) + ' KiB';
-    }
-
-    function render() {
-      const t = messages[lang];
-      list.replaceChildren();
-
-      if (state === 'loading') {
-        list.append(node('div', 'message', t.loading));
-        count.textContent = 'stable / main';
-        return;
+      // Modals
+      function showModal(title, bodyNodes) {
+        modalTitleEl.textContent = title;
+        modalBodyEl.replaceChildren(...bodyNodes);
+        modalEl.classList.remove('hidden');
+        modalEl.classList.add('flex');
       }
 
-      if (state === 'error') {
-        list.append(node('div', 'message error', t.error));
-        count.textContent = t.unavailable;
-        return;
+      function closeModal() {
+        modalEl.classList.add('hidden');
+        modalEl.classList.remove('flex');
       }
 
-      const q = search.value.trim().toLocaleLowerCase(lang);
+      function openPackageModal(p) {
+        const nodes = [];
 
-      const shown = packages.filter(p =>
-        (p.Package + ' ' + (p.Description || ''))
-          .toLocaleLowerCase(lang)
-          .includes(q)
-      );
-
-      if (!shown.length) {
-        list.append(node('div', 'message', t.empty));
-      }
-
-      for (const p of shown) {
-        const row = node('div', 'row', '');
-        const title = node('div', 'pkg', '');
-        const icon = node('span', 'icon', icons[p.Package] || '📦');
-
-        if (
-          p.Package === 'anatolx-desktop' ||
-          p.Package === 'anatolx-system' ||
-          p.Package === 'anatolx-welcome'
-        ) {
-          const img = document.createElement('img');
-          img.alt = '';
-          img.src = logo;
-
-          img.addEventListener('error', () => {
-            icon.textContent = icons[p.Package] || '📦';
-          });
-
-          icon.replaceChildren(img);
-        }
-
-        const names = node('div', '', '');
-
-        names.append(
-          node('div', 'name', p.Package),
-          node('div', 'desc', p.Description || t.deb)
-        );
-
-        title.append(icon, names);
-
-        row.append(
-          title,
-          node('span', 'meta', p.Version || '—'),
-          node('span', 'meta arch', p.Architecture || '—'),
-          node('span', 'meta', size(p.Size))
-        );
-
-        const path = safeFile(p.Filename);
-
+        // Header summary
+        const summary = document.createElement('div');
+        summary.className = 'flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800';
+        summary.innerHTML = `
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 font-mono-index">
+              <span class="text-base font-bold text-sky-300">${escapeHtml(p.Package)}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 text-xs">${escapeHtml(p.Version || '')}</span>
+              <span class="px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 text-xs">${escapeHtml(p.Architecture || '')}</span>
+            </div>
+            <p class="text-xs text-slate-400">${escapeHtml(p.Description || '')}</p>
+          </div>
+        `;
+        const path = safePath(p.Filename);
         if (path) {
-          const a = node('a', 'download', t.download);
-          a.href = path;
-          a.setAttribute('aria-label', t.downloadLabel + p.Package);
-          row.append(a);
-        } else {
-          row.append(node('span', 'meta', t.invalid));
+          const dl = document.createElement('a');
+          dl.href = path;
+          dl.textContent = t.download;
+          dl.className = 'px-3.5 py-2 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-950 font-semibold text-xs transition-colors';
+          summary.append(dl);
+        }
+        nodes.push(summary);
+
+        // Full description
+        if (p.Description_full) {
+          const descBox = document.createElement('div');
+          descBox.className = 'p-3.5 rounded-lg border border-slate-800 bg-[#070b13] text-xs text-slate-300 whitespace-pre-line leading-relaxed';
+          descBox.textContent = p.Description_full;
+          nodes.push(descBox);
         }
 
-        list.append(row);
+        // APT Install Command
+        const cmdBox = document.createElement('div');
+        cmdBox.className = 'space-y-1.5';
+        cmdBox.innerHTML = `<div class="text-[11px] font-mono-index uppercase tracking-wider text-slate-400">${escapeHtml(t.installCmd)}</div>`;
+        const cmdPre = document.createElement('pre');
+        cmdPre.className = 'p-3 rounded-lg border border-slate-800 bg-[#070b13] font-mono-index text-xs text-emerald-300 overflow-x-auto';
+        cmdPre.textContent = `sudo apt update && sudo apt install ${p.Package}`;
+        cmdBox.append(cmdPre);
+        nodes.push(cmdBox);
+
+        // Metadata grid
+        const metaGrid = document.createElement('div');
+        metaGrid.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono-index';
+        const metaItems = [
+          [t.maintainer, p.Maintainer || '-'],
+          [t.section, `${p.Section || '-'} (${p.Priority || 'optional'})`],
+          [t.size, formatBytes(p.Size)],
+          [t.installedSize, p['Installed-Size'] ? `${p['Installed-Size']} KiB` : '-'],
+          ['Filename', p.Filename || '-'],
+          [t.homepage, p.Homepage || '-']
+        ];
+        for (const [k, v] of metaItems) {
+          const cell = document.createElement('div');
+          cell.className = 'p-2.5 rounded border border-slate-800/80 bg-[#090e18]';
+          cell.innerHTML = `<div class="text-[10px] text-slate-500 uppercase">${escapeHtml(k)}</div><div class="text-slate-200 break-all mt-0.5">${escapeHtml(v)}</div>`;
+          metaGrid.append(cell);
+        }
+        nodes.push(metaGrid);
+
+        // Dependencies
+        if (p.Depends || p.Recommends) {
+          const depBox = document.createElement('div');
+          depBox.className = 'p-3 rounded-lg border border-slate-800 bg-[#090e18] text-xs font-mono-index space-y-1.5';
+          depBox.innerHTML = `<div class="text-[10px] text-slate-500 uppercase">${escapeHtml(t.dependencies)}</div>`;
+          if (p.Depends) {
+            const d = document.createElement('div');
+            d.className = 'text-slate-300 break-words';
+            d.innerHTML = `<span class="text-sky-400">Depends:</span> ${escapeHtml(p.Depends)}`;
+            depBox.append(d);
+          }
+          if (p.Recommends) {
+            const r = document.createElement('div');
+            r.className = 'text-slate-400 break-words';
+            r.innerHTML = `<span class="text-slate-400">Recommends:</span> ${escapeHtml(p.Recommends)}`;
+            depBox.append(r);
+          }
+          nodes.push(depBox);
+        }
+
+        // Checksums
+        const hashBox = document.createElement('div');
+        hashBox.className = 'p-3 rounded-lg border border-slate-800 bg-[#070b13] text-[11px] font-mono-index space-y-1.5';
+        hashBox.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400 uppercase">${escapeHtml(t.checksums)}</span>
+            ${p.SHA256 ? `<button type="button" id="modal-copy-sha" class="text-sky-300 hover:text-sky-200 cursor-pointer">${escapeHtml(t.copyHash)}</button>` : ''}
+          </div>
+          ${p.SHA256 ? `<div class="text-slate-300 break-all"><span class="text-slate-500">SHA256:</span> ${escapeHtml(p.SHA256)}</div>` : ''}
+          ${p.SHA1 ? `<div class="text-slate-400 break-all"><span class="text-slate-500">SHA1:</span> ${escapeHtml(p.SHA1)}</div>` : ''}
+          ${p.MD5sum ? `<div class="text-slate-400 break-all"><span class="text-slate-500">MD5:</span> ${escapeHtml(p.MD5sum)}</div>` : ''}
+        `;
+        nodes.push(hashBox);
+
+        showModal(`${p.Package} (${p.Version})`, nodes);
+
+        const copyShaBtn = document.getElementById('modal-copy-sha');
+        if (copyShaBtn && p.SHA256) {
+          copyShaBtn.addEventListener('click', () => {
+            navigator.clipboard?.writeText(p.SHA256);
+            copyShaBtn.textContent = t.copiedBtn;
+            setTimeout(() => { copyShaBtn.textContent = t.copyHash; }, 1500);
+          });
+        }
       }
 
-      count.textContent =
-        shown.length + ' / ' + packages.length + ' ' + t.count + ' · stable / main';
-    }
+      async function openFileModal(item) {
+        const pre = document.createElement('pre');
+        pre.className = 'p-3.5 rounded-lg border border-slate-800 bg-[#070b13] font-mono-index text-xs text-slate-200 overflow-x-auto scrollbar-thin whitespace-pre-wrap break-all leading-relaxed';
+        pre.textContent = item.preview || 'Loading…';
 
-    search.addEventListener('input', render);
-    setLanguage(lang, false);
+        const topBar = document.createElement('div');
+        topBar.className = 'flex items-center justify-between gap-2 text-xs font-mono-index text-slate-400';
+        topBar.innerHTML = `<span>${escapeHtml(item.path)} (${formatBytes(item.size)})</span>`;
+        const dl = document.createElement('a');
+        dl.href = item.path;
+        dl.textContent = t.download;
+        dl.className = 'px-2.5 py-1 rounded border border-sky-500/40 bg-sky-500/10 text-sky-300 hover:bg-sky-400 hover:text-slate-950 transition-colors';
+        topBar.append(dl);
 
-    fetch('dists/stable/main/binary-amd64/Packages', { cache: 'no-cache' })
-      .then(response => {
-        if (!response.ok) throw Error('HTTP ' + response.status);
-        return response.text();
-      })
-      .then(text => {
-        packages = parse(text);
-        state = 'ready';
-        render();
-      })
-      .catch(() => {
-        state = 'error';
-        render();
+        showModal(item.name, [topBar, pre]);
+
+        if (!item.preview) {
+          try {
+            let res = await fetch(item.path);
+            if (!res.ok) {
+              res = await fetch('https://raw.githubusercontent.com/AnatoliaLabs/anatol-x-apt/main/' + item.path);
+            }
+            if (res.ok) {
+              const txt = await res.text();
+              item.preview = txt;
+              pre.textContent = txt;
+            }
+          } catch (_) {
+            pre.textContent = 'Unable to preview inline. Use the download button or view on GitHub.';
+          }
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      // Apply Language
+      function applyLanguage(newLang, persist = false) {
+        lang = newLang === 'tr' ? 'tr' : 'en';
+        t = translations[lang];
+        if (persist) {
+          try { localStorage.setItem('anatol_apt_lang', lang); } catch (_) {}
+        }
+
+        document.documentElement.lang = lang;
+        document.title = t.title;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.content = t.description;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (t[key] !== undefined) el.textContent = t[key];
+        });
+        document.querySelectorAll('[data-aria]').forEach(el => {
+          const key = el.dataset.aria;
+          if (t[key] !== undefined) el.setAttribute('aria-label', t[key]);
+        });
+        document.querySelectorAll('[data-placeholder]').forEach(el => {
+          const key = el.dataset.placeholder;
+          if (t[key] !== undefined) el.placeholder = t[key];
+        });
+
+        const btnEn = document.getElementById('btn-en');
+        const btnTr = document.getElementById('btn-tr');
+        if (lang === 'en') {
+          btnEn.className = 'px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-200 border border-sky-500/30 cursor-pointer font-semibold';
+          btnEn.setAttribute('aria-pressed', 'true');
+          btnTr.className = 'px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 cursor-pointer font-semibold';
+          btnTr.setAttribute('aria-pressed', 'false');
+        } else {
+          btnTr.className = 'px-2.5 py-1 rounded-md bg-sky-500/20 text-sky-200 border border-sky-500/30 cursor-pointer font-semibold';
+          btnTr.setAttribute('aria-pressed', 'true');
+          btnEn.className = 'px-2.5 py-1 rounded-md text-slate-400 hover:text-slate-200 cursor-pointer font-semibold';
+          btnEn.setAttribute('aria-pressed', 'false');
+        }
+
+        renderSectionFilters();
+        renderDirectory();
+        renderPackages();
+      }
+
+      // Event Listeners
+      document.getElementById('btn-en').addEventListener('click', () => applyLanguage('en', true));
+      document.getElementById('btn-tr').addEventListener('click', () => applyLanguage('tr', true));
+      document.getElementById('btn-dir-root').addEventListener('click', () => {
+        currentDirPath = '/';
+        renderDirectory();
       });
+
+      document.getElementById('btn-open-key').addEventListener('click', () => {
+        openFileModal({
+          name: 'pubkey.asc',
+          path: 'pubkey.asc',
+          size: 464,
+          preview: FALLBACK_PUBKEY
+        });
+      });
+
+      document.getElementById('btn-copy-apt').addEventListener('click', () => {
+        const txt = document.getElementById('apt-snippet').textContent;
+        navigator.clipboard?.writeText(txt);
+        const btn = document.getElementById('btn-copy-apt');
+        btn.textContent = t.copiedBtn;
+        setTimeout(() => { btn.textContent = t.copyBtn; }, 1600);
+      });
+
+      searchEl.addEventListener('input', renderPackages);
+
+      // '/' keyboard shortcut to focus search
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && document.activeElement !== searchEl && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName || '')) {
+          e.preventDefault();
+          searchEl.focus();
+        } else if (e.key === 'Escape' && !modalEl.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+
+      // Arch filter buttons
+      document.querySelectorAll('.arch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeArch = btn.dataset.arch;
+          document.querySelectorAll('.arch-btn').forEach(b => {
+            b.className = b.dataset.arch === activeArch
+              ? 'arch-btn px-2.5 py-1 rounded border border-sky-500/40 bg-sky-500/15 text-sky-200 cursor-pointer'
+              : 'arch-btn px-2.5 py-1 rounded border border-slate-800 bg-slate-900/80 text-slate-400 hover:text-slate-200 cursor-pointer';
+          });
+          renderPackages();
+        });
+      });
+
+      // Sortable headers
+      document.querySelectorAll('.sort-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const col = btn.dataset.sort;
+          if (sortBy === col) {
+            sortDir *= -1;
+          } else {
+            sortBy = col;
+            sortDir = 1;
+          }
+          document.querySelectorAll('.sort-btn').forEach(b => {
+            const ind = b.querySelector('.sort-indicator');
+            if (!ind) return;
+            if (b.dataset.sort === sortBy) {
+              ind.textContent = sortDir === 1 ? '↑' : '↓';
+              ind.className = 'sort-indicator text-sky-400';
+            } else {
+              ind.textContent = '↕';
+              ind.className = 'sort-indicator opacity-30';
+            }
+          });
+          renderPackages();
+        });
+      });
+
+      document.getElementById('modal-close').addEventListener('click', closeModal);
+      modalEl.addEventListener('click', e => {
+        if (e.target === modalEl) closeModal();
+      });
+
+      // Load Live APT Index (GitHub Pages relative -> GitHub Raw -> Embedded Fallback)
+      async function loadRepositoryIndex() {
+        packages = parsePackages(FALLBACK_PACKAGES_RAW);
+        applyLanguage(lang, false);
+
+        // Try live Packages index
+        const pkgUrls = [
+          'dists/stable/main/binary-amd64/Packages',
+          'https://raw.githubusercontent.com/AnatoliaLabs/anatol-x-apt/main/dists/stable/main/binary-amd64/Packages'
+        ];
+        for (const url of pkgUrls) {
+          try {
+            const res = await fetch(url, { cache: 'no-cache' });
+            if (res.ok) {
+              const text = await res.text();
+              const parsed = parsePackages(text);
+              if (parsed.length > 0) {
+                rawPackagesCache = text;
+                packages = parsed;
+                renderSectionFilters();
+                renderDirectory();
+                renderPackages();
+                break;
+              }
+            }
+          } catch (_) {}
+        }
+
+        // Try live Release metadata for latest Date
+        const relUrls = [
+          'dists/stable/Release',
+          'https://raw.githubusercontent.com/AnatoliaLabs/anatol-x-apt/main/dists/stable/Release'
+        ];
+        for (const url of relUrls) {
+          try {
+            const res = await fetch(url, { cache: 'no-cache' });
+            if (res.ok) {
+              const txt = await res.text();
+              const m = txt.match(/^Date:\s*(.+)$/m);
+              if (m && m[1]) {
+                lastReleaseDate = m[1].trim();
+                releaseDateEl.textContent = lastReleaseDate;
+                renderDirectory();
+              }
+              break;
+            }
+          } catch (_) {}
+        }
+      }
+
+      loadRepositoryIndex();
+    })();
   </script>
 </body>
 </html>
