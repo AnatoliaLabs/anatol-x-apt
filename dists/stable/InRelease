@@ -6,25 +6,25 @@ Label: Anatol-X
 Suite: stable
 Codename: stable
 Version: 1.0
-Date: Sun, 20 Dec 2026 19:22:48 UTC
+Date: Tue, 22 Dec 2026 13:40:43 UTC
 Architectures: amd64
 Components: main
 MD5Sum:
- bc80a407dc442f0cadd1ee1c0e02d1c2 9568 main/binary-amd64/Packages
- 0cb8c97a327cb17bd491579b50ea3603 4290 main/binary-amd64/Packages.gz
+ 519dd3d71354a19ea3482625b10f202d 9089 main/binary-amd64/Packages
+ 9ca0091468da245eb44ef24bbc2195b5 4083 main/binary-amd64/Packages.gz
  5514c458019287e12ccaf7146e7c2323 98 main/binary-amd64/Release
 SHA1:
- 45d5c59bd84c43b9d744c60e060d211ace780fb6 9568 main/binary-amd64/Packages
- eb363adaced1bd576dc0ba632322843b6d397d01 4290 main/binary-amd64/Packages.gz
+ ac9bfca896038e7553365f237d7c56c40cb313ac 9089 main/binary-amd64/Packages
+ d7238945c0fdfc410b4af4121edd05b189abf359 4083 main/binary-amd64/Packages.gz
  75ae13831f8b50857bf839044c28fd5c326bfe8b 98 main/binary-amd64/Release
 SHA256:
- 6f0cc6f45d5b408ce37b2b94287c0dcb22b3c1e76824c59dec82723d375633e3 9568 main/binary-amd64/Packages
- 778cbda0e53ff4425be30a7d9f4fcc17e3bb561e2960d524e704ed41137efbf5 4290 main/binary-amd64/Packages.gz
+ e1a6de9568137b6696e123a24403c1a212d070cfc107a66fe6fc7f54eb9d0b41 9089 main/binary-amd64/Packages
+ ed420811510ba509e8be327d18030d3e79858639fa3fd3f98f0c1c4856d87d38 4083 main/binary-amd64/Packages.gz
  066c9d35a2c28a43ef5c01c5f076030c4b0a8eb248a4c46cb0e5943411b1f8f1 98 main/binary-amd64/Release
 -----BEGIN PGP SIGNATURE-----
 
-iHUEARYKAB0WIQTjN6v+kMMS+NpzU8KAJn0AKBrKiwUCaygrCAAKCRCAJn0AKBrK
-i1bcAP9Wtlu5vhW2rX5dVetMG760d07aOv0TLGMwT/XsmfR94wEApqOZz/RfsVKk
-NPMDsXN9K3JFsdSvAZDxynNK21dtGAU=
-=ArLy
+iHUEARYKAB0WIQTjN6v+kMMS+NpzU8KAJn0AKBrKiwUCayp92wAKCRCAJn0AKBrK
+i99dAQDzfl3JoPOfeKfaLKE2rMgmasRlzb14eunssIbASvH94gD9FqdL1fZPkF0q
+psNmfZ6M/qAI7h+YbaIe9tA70INvFAY=
+=AA/f
 -----END PGP SIGNATURE-----
