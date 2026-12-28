@@ -172,6 +172,21 @@ MD5sum: 1aa58987a04407720ec297ebfe35bbe5
 Description: FORGE developer workstation foundation
  (none)
 
+Package: labirentten-kacis
+Version: 1.0
+Architecture: all
+Maintainer: Labirentten Kacis <oyun@localhost>
+Depends: xdg-utils
+Priority: optional
+Section: games
+Filename: pool/main/l/labirentten-kacis/labirentten-kacis_1.0_all.deb
+Size: 204622
+SHA256: 161eee7a80a1199fd7dadcc13aa4e3e6547e38129f35d82be6c76f3dc8553de8
+SHA1: b9ebff8ce9b5b6954b1bfa614cfeac80ad943728
+MD5sum: 011146fc526d60450f25289910c46621
+Description: Labirentten Kacis 3D
+ Karanlik labirentte gecen 3D aksiyon oyunu.
+
 Package: nexo
 Version: 1.11.1-1
 Architecture: all
