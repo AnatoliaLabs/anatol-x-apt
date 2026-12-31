@@ -30,20 +30,20 @@ Description: Anatolia Labs browser based on Firefox ESR
  Original bilingual frontend; updates managed through signed APT packages.
 
 Package: anatolx-desktop
-Version: 1.0.0~pre3
+Version: 1.0.0~pre4
 Architecture: all
-Installed-Size: 812
+Installed-Size: 4476
 Maintainer: Anatolia Labs <anatoliaosf@proton.me>
 Homepage: https://github.com/AnatoliaLabs
-Depends: anatolx-system (>= 1.0.0~pre3), anatolx-keyring (>= 1.0.0~pre3), kde-plasma-desktop, plasma-workspace, sddm, sddm-theme-breeze, x11-xkb-utils, console-setup
+Depends: anatolx-system (>= 1.0.0~pre4), anatolx-keyring (>= 1.0.0~pre4), kde-plasma-desktop, plasma-workspace, sddm, sddm-theme-breeze, x11-xkb-utils, console-setup
 Recommends: anatolium, ax-center, anatolx-welcome, cobblestone, forge, nexo, dolphin, konsole, ark, kate, kde-spectacle, gwenview, qt-style-kvantum, flatpak, pipewire-audio, network-manager, power-profiles-daemon
 Priority: optional
 Section: metapackages
-Filename: pool/main/a/anatolx-desktop/anatolx-desktop_1.0.0~pre3_all.deb
-Size: 641092
-SHA256: 52cbd6da17a6e69482af528f8b4ff842b4792456137fbab17bd7f9d36b14851c
-SHA1: 95701170d03ec3339747c2bbac360fe8fda27df6
-MD5sum: d865b61dc31f38b56d5833c7e8837780
+Filename: pool/main/a/anatolx-desktop/anatolx-desktop_1.0.0~pre4_all.deb
+Size: 1839292
+SHA256: d2d446f3932443d572bc0885b51ad155160dfe1df5d947ac4b11674baef8aed4
+SHA1: 0bbf915a43b4dcdac3c83859ba66b084cb244665
+MD5sum: d6682c850d47a65b6bd76457769763cd
 Description: Anatol-X KDE Plasma 6 masaüstü ortamı meta-paketi ve varsayılanları
  Anatol-X masaüstü ortamının varsayılan yapılandırmalarını (/etc/xdg,
  KInfoCenter sürüm bilgisi, SDDM Breeze yapılandırması, başlat menüsü
@@ -53,7 +53,7 @@ Description: Anatol-X KDE Plasma 6 masaüstü ortamı meta-paketi ve varsayılan
  bu paket üzerinden mevcut kullanıcılara ulaştırılır.
 
 Package: anatolx-keyring
-Version: 1.0.0~pre3
+Version: 1.0.0~pre4
 Architecture: all
 Installed-Size: 36
 Maintainer: Anatolia Labs <anatoliaosf@proton.me>
@@ -61,11 +61,11 @@ Homepage: https://github.com/AnatoliaLabs/anatol-x-apt
 Depends: gpgv | gpg, ca-certificates
 Priority: important
 Section: misc
-Filename: pool/main/a/anatolx-keyring/anatolx-keyring_1.0.0~pre3_all.deb
-Size: 4648
-SHA256: 2db06728ee865cf24354b1cf69d2223f205351a8cb99dc54635845a4af39ba74
-SHA1: 6942988b955b44690929d89389a7794d2c09b3b4
-MD5sum: dbe1b1919ff4d9dfa6baefd5ec0e5fc7
+Filename: pool/main/a/anatolx-keyring/anatolx-keyring_1.0.0~pre4_all.deb
+Size: 1892
+SHA256: 8e59d54dc31961679a8c48f3863ddb3ca51e520022125094014f9931df7c9534
+SHA1: eac9cb76f3dfd7fad618df00fa1da20386393db0
+MD5sum: 41435e97d9955062e73503b75558f662
 Description: Anatol-X resmi APT deposu GPG anahtarlığı ve kaynak tanımı
  Anatol-X Linux dağıtımının resmi paket deposu (anatol-x-apt) için
  imzalama anahtarını (/usr/share/keyrings/anatol-x-archive-keyring.gpg)
@@ -74,20 +74,20 @@ Description: Anatol-X resmi APT deposu GPG anahtarlığı ve kaynak tanımı
  üzerinden kullanıcılara ulaştırılır.
 
 Package: anatolx-system
-Version: 1.0.0~pre3
+Version: 1.0.0~pre4
 Architecture: all
-Installed-Size: 248
+Installed-Size: 332
 Maintainer: Anatolia Labs <anatoliaosf@proton.me>
 Homepage: https://github.com/AnatoliaLabs
-Depends: anatolx-keyring (>= 1.0.0~pre3), base-files, apt, unattended-upgrades
+Depends: anatolx-keyring (>= 1.0.0~pre4), base-files, apt, unattended-upgrades
 Recommends: nala, zram-tools, timeshift, btrfs-progs, power-profiles-daemon, network-manager, console-setup, x11-xkb-utils
 Priority: important
 Section: admin
-Filename: pool/main/a/anatolx-system/anatolx-system_1.0.0~pre3_all.deb
-Size: 72592
-SHA256: a64123f79e60257a2a4bd0e7a558eead30d5d548bba1fb60d2fc4bf4d4e5adfe
-SHA1: 3d5a1b8c42e95045185fc9a52ab578d00d79e9b7
-MD5sum: 5e061fbd766fc919a40a8843b0115303
+Filename: pool/main/a/anatolx-system/anatolx-system_1.0.0~pre4_all.deb
+Size: 147532
+SHA256: 6f32f91ebafafd17e86b7596883eb3ceddb8a4d226c61cc627af7bd51b72e679
+SHA1: 89ba71725a4a907b6dd0501ec0c2c9ce6b769c6b
+MD5sum: 692614bf69cc1e3af8a541b8d42f914c
 Description: Anatol-X çekirdek sistem yapılandırması, APT önceliği ve sürüm yönetimi
  Anatol-X Linux dağıtımının çekirdek sistem katmanıdır:
   - Dağıtım sürüm kimliğini (/etc/os-release, /usr/lib/os-release) dpkg-divert
